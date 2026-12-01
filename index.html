@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FatLoss OS · 减脂训练系统</title>
+<style>
+:root{
+  --bg:#f4f6f9;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e9ef;
+  --accent:#0f766e;--accent2:#115e59;--accent-soft:#e6f4f1;
+  --gold:#b45309;--gold-soft:#fef3c7;--done:#059669;--blue:#1d4ed8;--blue-soft:#eff6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:40px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:0 0 20px 20px;padding:26px 30px 22px;box-shadow:0 4px 18px rgba(15,118,110,.18)}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+header h1{font-size:24px;letter-spacing:.5px}
+header .sub{opacity:.88;font-size:13px;margin-top:4px}
+.hd-badge{font-size:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;white-space:nowrap}
+.hd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.hd-stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:10px;text-align:center}
+.hd-stat .v{font-size:20px;font-weight:800;line-height:1.2}
+.hd-stat .k{font-size:11px;opacity:.85;margin-top:2px}
+nav{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.03);overflow-x:auto}
+nav button{flex:1;min-width:88px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:600;padding:10px 8px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav button.active{background:var(--accent);color:#fff}
+nav button:hover:not(.active){background:var(--accent-soft);color:var(--accent)}
+.page{display:none}
+.page.active{display:block}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:16px}
+h2{font-size:18px;color:var(--accent);margin-bottom:12px;padding-bottom:9px;border-bottom:2px solid var(--accent-soft)}
+h3{font-size:15px;margin:16px 0 9px;color:#374151}
+p{color:#374151;margin-bottom:9px;font-size:14px}
+.tip{background:var(--accent-soft);border-left:4px solid var(--accent);padding:11px 14px;border-radius:0 9px 9px 0;font-size:13px;color:#134e4a;margin:12px 0}
+.warn{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 14px;border-radius:0 9px 9px 0;font-size:13px;color:#7c2d12;margin:12px 0}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:14px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:24px;font-weight:700;margin:3px 0}
+.stat .s{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+th{background:#f1f5f9;text-align:left;padding:9px 10px;font-weight:600;color:#334155;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafbfd}
+.link{color:var(--accent);cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.link:hover{color:var(--accent2)}
+.exsmall{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.wd{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px;text-align:center;font-size:12px}
+.wd b{display:block;color:var(--accent);font-size:13px;margin-bottom:3px}
+.wd.rest{background:#f3f4f6;color:var(--muted)}
+.wd.rest b{color:var(--muted)}
+.wd.today{border:2px solid var(--accent);background:var(--accent-soft)}
+.daycard{border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:14px 0;background:#fcfdfe}
+.daycard .dh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.daycard .dh b{font-size:16px;color:var(--accent)}
+.daycard .dh span{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--blue);border-radius:5px;padding:1px 7px;font-size:11px;margin-left:5px}
+/* 今日页任务清单 */
+.tasklist{display:flex;flex-direction:column;gap:8px}
+.titem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fafbfd;cursor:pointer;transition:.15s}
+.titem:hover{border-color:var(--accent)}
+.titem.done{background:var(--accent-soft);border-color:#99f6e4}
+.titem .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.titem.done .box{background:var(--done);border-color:var(--done)}
+.titem .tn{flex:1;font-size:14px;font-weight:600}
+.titem .tn small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.titem .pts{font-size:12px;color:var(--accent);font-weight:700}
+.titem.done .pts{color:var(--done)}
+/* 动作库 */
+.excard{border:1px solid var(--line);border-radius:13px;margin:12px 0;background:#fcfdfe;overflow:hidden}
+.excard .exhead{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.excard .exhead:hover{background:#f6f8fa}
+.excard .exhead b{font-size:15px}
+.excard .exhead .num{background:var(--accent);color:#fff;font-size:11px;border-radius:6px;padding:2px 7px;margin-right:8px}
+.excard .exbody{display:none;padding:0 16px 16px}
+.excard.open .exbody{display:block}
+.excard.open .exhead{background:var(--accent-soft)}
+.arrow{color:var(--muted);font-size:12px;transition:.2s}
+.excard.open .arrow{transform:rotate(90deg)}
+.exbody-grid{display:grid;grid-template-columns:180px 1fr;gap:16px}
+@media(max-width:660px){.exbody-grid{grid-template-columns:1fr}.hd-stats{grid-template-columns:repeat(2,1fr)}}
+.visual{background:#f1f5f9;border-radius:10px;padding:9px;text-align:center;min-height:100px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px}
+.visual img{width:100%;max-width:170px;border-radius:7px;background:#fff}
+.visual .ph{font-size:12px;color:var(--muted);padding:14px 5px}
+.visual a{font-size:11px;color:var(--blue);text-decoration:none;border:1px solid #bfdbfe;background:var(--blue-soft);padding:5px 9px;border-radius:7px;display:block;margin:3px 0}
+.steps ol{margin:0 0 8px 19px}
+.steps li{margin-bottom:4px;font-size:13px;color:#374151}
+.err{background:var(--gold-soft);border-left:3px solid var(--gold);padding:8px 11px;border-radius:0 7px 7px 0;font-size:12px;color:#7c2d12;margin-top:7px}
+.musc{font-size:11px;color:var(--muted);margin-top:7px}
+/* 统计 */
+.reward{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;background:#fafbfd}
+.reward.unlocked{background:var(--gold-soft);border-color:#fcd34d}
+.reward .icon{font-size:22px}
+.reward .info{flex:1}
+.reward .name{font-weight:700;font-size:13px}
+.reward .cond{font-size:11px;color:var(--muted)}
+.bar{height:7px;background:#e5e7eb;border-radius:4px;margin-top:6px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--accent),#34d399);border-radius:4px;transition:width .3s}
+.reward.unlocked .bar .fill{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.reward .status{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.reward.unlocked .status{color:var(--gold)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.cal-title{font-size:15px;font-weight:700;color:#374151}
+.cal-nav{display:flex;gap:6px}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px}
+.cal-week div{text-align:center;font-size:11px;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cell{border:1px solid var(--line);border-radius:7px;padding:6px 3px;text-align:center;background:#fafbfd;min-height:48px}
+.cell .day{font-size:11px;color:var(--muted)}
+.cell .pts{font-size:13px;font-weight:700;color:var(--muted)}
+.cell.has{background:var(--accent-soft);border-color:#99f6e4}
+.cell.has .pts{color:var(--accent)}
+.cell.train{background:var(--blue-soft);border-color:#93c5fd}
+.cell.train .pts{color:var(--blue)}
+.cell.today{border:2px solid var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.cell.future{opacity:.35}
+.winput{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.winput input{font-family:inherit;font-size:15px;padding:9px 11px;border:2px solid var(--line);border-radius:9px;width:130px}
+.winput input:focus{outline:none;border-color:var(--accent)}
+.winput .unit{font-size:13px;color:var(--muted);margin-left:-4px}
+.wstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:10px 0}
+.wstat{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:11px;text-align:center}
+.wstat .v{font-size:20px;font-weight:800}
+.wstat .k{font-size:11px;color:var(--muted)}
+.wstat.down .v{color:var(--done)}
+.wstat.up .v{color:var(--gold)}
+.chart-wrap{overflow-x:auto;margin:12px 0}
+.chart-wrap svg{width:100%;min-width:300px;height:auto;display:block}
+.wlist{max-height:200px;overflow-y:auto;margin-top:10px}
+.wrow{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border-bottom:1px solid var(--line);font-size:12px}
+.wrow:last-child{border-bottom:none}
+.wrow .date{color:var(--muted)}
+.wrow .val{font-weight:700}
+.wrow .del{background:none;border:none;color:#9ca3af;cursor:pointer;font-size:16px;padding:0 4px}
+.wrow .del:hover{color:#dc2626}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 15px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.rules{font-size:13px;color:#4b5563}
+.rules li{margin-bottom:5px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#111827;color:#fff;padding:12px 22px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 14px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd-top">
+      <div><h1>FatLoss OS</h1><div class="sub">减脂训练系统 · 计划 / 动作 / 打卡 / 体重 一体</div></div>
+      <div class="hd-badge" id="startBadge">启动 2026-12-01</div>
+    </div>
+    <div class="hd-stats">
+      <div class="hd-stat"><div class="v" id="hPts">0</div><div class="k">累计积分</div></div>
+      <div class="hd-stat"><div class="v" id="hStreak">0</div><div class="k">连续天数</div></div>
+      <div class="hd-stat"><div class="v" id="hWeek">0/4</div><div class="k">本周训练</div></div>
+      <div class="hd-stat"><div class="v" id="hWeight">74.0</div><div class="k">最新体重 kg</div></div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<nav>
+  <button data-page="today" class="active">今日</button>
+  <button data-page="plan">训练计划</button>
+  <button data-page="library">动作库</button>
+  <button data-page="stats">数据&奖励</button>
+</nav>
+
+<!-- ============ 今日 ============ -->
+<div class="page active" id="page-today">
+  <section>
+    <h2 id="todayTitle">今天</h2>
+    <p class="note" id="todayDate"></p>
+    <div id="todayWorkout"></div>
+  </section>
+  <section>
+    <h2>今日打卡</h2>
+    <div class="tasklist" id="taskGrid"></div>
+    <p class="note" id="todayTotal"></p>
+  </section>
+  <section>
+    <h2>今日体重</h2>
+    <div class="winput">
+      <input type="number" id="weightInput" step="0.1" min="30" max="200" placeholder="空腹体重">
+      <span class="unit">kg</span>
+      <button class="btn" onclick="saveWeight()">记一笔</button>
+    </div>
+    <p class="note">早起上完厕所空腹称。数据同步到「数据&奖励」页的趋势图。</p>
+  </section>
+</div>
+
+<!-- ============ 训练计划 ============ -->
+<div class="page" id="page-plan">
+  <section>
+    <h2>周安排</h2>
+    <div class="week" id="weekGrid"></div>
+    <div class="tip">每周 4 练、每次约 60 分钟：热身 5–8 分钟 → 力量 35–45 分钟 → 有氧 8–12 分钟。组间休息 60–90 秒。点动作名可跳到动作库看图文要领。</div>
+    <div class="warn"><strong>重量怎么选：</strong>每组最后 2 次明显吃力但动作不变形。首次用空杆/轻重量跑通动作，第二周再加。疼痛立刻停，换动作或就医。</div>
+  </section>
+  <section>
+    <h2>四个训练日</h2>
+    <div id="planDays"></div>
+  </section>
+  <section>
+    <h2>饮食执行清单</h2>
+    <div class="grid">
+      <div class="stat"><div class="k">每日热量</div><div class="v">1765</div><div class="s">kcal · TDEE−500</div></div>
+      <div class="stat"><div class="k">蛋白质</div><div class="v">176g</div><div class="s">40% · 保肌优先</div></div>
+      <div class="stat"><div class="k">脂肪</div><div class="v">59g</div><div class="s">30%</div></div>
+      <div class="stat"><div class="k">碳水</div><div class="v">132g</div><div class="s">30%</div></div>
+    </div>
+    <p class="note" style="margin-top:12px">公式：BMR 用 Mifflin-St Jeor（1648 kcal），TDEE = BMR × 1.375 = 2265 kcal，减脂缺口 −500。</p>
+    <h3>三餐怎么吃（结构固定，菜单随便换）</h3>
+    <ul class="rules">
+      <li><strong>早餐店</strong>：蛋肉肠粉加 1–2 个蛋或无糖豆浆，酱汁少放，吃到 25g 蛋白。</li>
+      <li><strong>公司餐</strong>：米饭七分满、荤菜全吃、油亮的菜涹一下。</li>
+      <li><strong>晚餐外卖</strong>：轻食鸡胸碗 / 日式定食饭少 / 清汤麻辣烫；备注少油少酱饭半份；蛋白≥40g；蔬菜 300–400g。</li>
+      <li><strong>时间线</strong>：17:30–18:00 垫香蕉+奶 → 19:30 开练 → 20:30–21:00 练后正餐。</li>
+      <li><strong>周末</strong>：留 1–2 顿社交餐，其余守结构；含糖饮料和酒精先砍掉。</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ============ 动作库 ============ -->
+<div class="page" id="page-library">
+  <section>
+    <h2>动作库 · 点开看图解</h2>
+    <p class="note">每个动作拆成起始姿势 → 动作过程 → 常见错误。有实拍图的直接看图，有视频的点视频，其余按步骤做或去 B 站搜英文名。</p>
+    <div class="tip"><strong>新手三件事：</strong>①先空杆练动作再加重量；②记住"吃力但不变形"；③肌肉酸正常，关节刺痛就停。</div>
+    <div id="libraryList"></div>
+  </section>
+</div>
+
+<!-- ============ 数据&奖励 ============ -->
+<div class="page" id="page-stats">
+  <section>
+    <h2>奖励进度</h2>
+    <div id="rewardList"></div>
+    <p class="note">不用食物当主要奖励（自由餐除外）。攒够就兑现，即时反馈才管用。</p>
+  </section>
+  <section>
+    <div class="cal-head">
+      <h2 style="border:none;padding:0;margin:0">打卡日历</h2>
+      <div class="cal-nav"><button class="btn ghost" onclick="shiftMonth(-1)">‹ 上月</button><button class="btn ghost" onclick="shiftMonth(1)">下月 ›</button></div>
+    </div>
+    <p class="note" id="calTitle" style="margin:0 0 10px"></p>
+    <div class="cal-week"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>
+    <div class="calendar" id="calendar"></div>
+    <p class="note">浅绿=有打卡｜浅蓝=完成训练｜绿框=今天</p>
+  </section>
+  <section>
+    <h2>体重趋势</h2>
+    <div class="wstats" id="weightStats"></div>
+    <div class="chart-wrap" id="weightChart"></div>
+    <div class="wlist" id="weightList"></div>
+  </section>
+  <section>
+    <h2>积分规则 & 数据</h2>
+    <ul class="rules">
+      <li>训练 +10｜饮食 +5｜喝水 +3｜早睡 +2</li>
+      <li>连续 3 天 +5、7 天 +15；一周 4 练 +20</li>
+      <li>断签不扣分，只把连续天数归零——别断一天就放弃整周。</li>
+    </ul>
+    <div class="actions">
+      <button class="btn" onclick="exportData()">导出记录</button>
+      <button class="btn ghost" onclick="resetData()">清空数据</button>
+    </div>
+    <p class="note">数据只存在本设备浏览器。换设备请先导出。</p>
+  </section>
+</div>
+
+<footer>FatLoss OS · 动作数据来源 wger（CC-BY-SA）· 营养数据 USDA · 启动 2026-12-01</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========== 动作库（数据中枢：计划页和动作库页共用） ========== */
+const EX={
+  inclineBench:{cn:'上斜窄握杠铃卧推',en:'Incline Close Grip Barbell Bench Press',sets:'3 × 8–10',day:'A',muscle:'胸大肌上部、肱三头肌 · 卧推架',img:null,video:null,
+    steps:['靠背调到约 30°，躺下后背贴紧、脚踩实。','握距略宽于肩，手腕保持中立别后折。','肩胛夹紧下沉，背部微拱，后脑勺和臀部贴凳。','缓慢把杠铃降到胸口上沿，手肘与身体约 45°。','脚蹬地发力推起到胸口正上方，手肘别完全锁死。'],
+    err:'肩膀耸起离凳、手肘完全外展 90°、杠铃弹胸口、起身臀部离凳。'},
+  arnold:{cn:'阿诺德哑铃推举',en:'Arnold Shoulder Press',sets:'3 × 10–12',day:'A',muscle:'三角肌前束、肱三头肌 · 哑铃+凳',img:null,video:'https://www.youtube.com/watch?v=vj2w851ZHRM',
+    steps:['坐稳后背贴靠背，双手握哑铃在肩高，掌心朝自己、手肘在身体前方。','一边上推一边把手腕向外转，到顶端掌心朝前。','顶端手肘别锁死，停一下再下放。','按原路转回掌心朝自己，回到起始位。'],
+    err:'耸肩、塌腰、手肘锁死、用惯性甩。旋转来自手肘不是手臂硬拧，重量比普通肩推轻一档。'},
+  tricepExt:{cn:'杠铃臂屈伸',en:'Barbell Triceps Extension',sets:'3 × 12',day:'A',muscle:'肱三头肌 · 杠铃',img:'https://wger.de/media/exercise-images/50/695ced5c-9961-4076-add2-cb250d01089e.png.400x400_q85.jpg',src:'wger / Franpol',video:null,
+    steps:['站姿或坐姿，双手窄握杠铃（掌心朝前）举到头顶。','大臂夹紧不动，只弯手肘把杠铃缓慢降到头后。','降到三头有拉长感就停，别砸到脖子。','靠三头发力沿弧线推回头顶，手肘保持微弯。'],
+    err:'大臂前后晃、耸肩、腰反弓。肘部乱跑说明重量太大。'},
+  levitation:{cn:'悬空卷腹',en:'Levitation Crunch',sets:'3 × 12–15',day:'A',muscle:'腹直肌上部 · 徒手',img:null,video:null,
+    steps:['仰卧、脚掌踩地、双手交叉抱头后。','腹部收紧，肚脐往脊柱方向拉，全程保持。','只抬上半身让肩胛离地，下半身不动。','顶端停 1–2 秒，再慢慢躺回。'],
+    err:'用手拽脖子、腰拱起离地、靠惯性弹。10 个高质量胜过 30 个糊弄。'},
+  hackSquat:{cn:'哈克深蹲（史密斯）',en:'Barbell Hack Squats',sets:'3 × 10–12',day:'B',muscle:'股四头肌、臀大肌 · 史密斯架',img:null,video:null,
+    steps:['杠铃放脚后跟后的地上，双脚与髋同宽，脚尖略外展。','胸口挺、背挺直，蹲下用手臂伸直从身后握杠。','脚踩地发力伸膝伸髋站起，杠铃顺腿后侧上滑。','全程背直、膝盖朝脚尖、脚跟不离地，慢慢放回。'],
+    err:'弯腰去够杠铃（要蹲下去背挺直）、脚跟离地、膝盖内扣。'},
+  lunge:{cn:'杠铃箭步蹲',en:'Barbell Lunges Standing',sets:'3 × 10 / 侧',day:'B',muscle:'股四头肌、臀大肌 · 杠铃/哑铃',img:null,video:['https://wger.de/media/exercise-video/46/c029b425-3331-480e-9c40-a68a7fc39c15.mp4','https://wger.de/media/exercise-video/46/2c48bf6f-e1ba-406c-9a5e-48707abcf4c5.mp4'],
+    steps:['杠铃放斜方肌上（像深蹲），站直双脚与髋同宽。','向前迈一大步，前膝约 90°，后膝下沉快贴地。','靠前脚脚跟发力站回，换另一条腿。','全程躯干直立、腹部收紧，别前倾。'],
+    err:'步子太小前膝远超脚尖、身体前倾、后膝砸地、靠后腿蹬。新手先徒手或轻哑铃。'},
+  pauseHack:{cn:'停顿哈克深蹲',en:'Pause Hack Squats',sets:'3 × 10',day:'B',muscle:'股四头肌 · 史密斯架',img:null,video:null,
+    steps:['起始同哈克深蹲，重量再轻一档。','蹲到最低点停 2 秒，身体别抖别弹。','停稳后再站起，靠肌肉发力而非惯性。'],
+    err:'底部松劲塌腰、靠反弹起来、停顿不够。慢比重要。'},
+  calfRaise:{cn:'器械提踵',en:'Calf Raise using Hack Squat Machine',sets:'3 × 15',day:'B',muscle:'小腿三头肌 · 史密斯架/台阶',img:null,video:null,
+    steps:['前脚掌踩台阶边缘，脚跟悬空。','脚跟尽量下沉感到小腿拉长。','踮到最高停 1 秒收紧小腿，慢慢放回。'],
+    err:'幅度太小、身体上下晃借力、速度太快。慢起慢落。'},
+  pulldown:{cn:'V 把高位下拉',en:'V-Bar Pulldown',sets:'3 × 10–12',day:'C',muscle:'背阔肌、肱二头肌 · 高位下拉机',img:null,video:null,
+    steps:['V 把挂高位滑轮，坐下大腿卡进固定垫。','双手握 V 把（掌心相对），身体后仰约 10–15°，挺胸收腹。','先沉肩再拉：肘向下向后，把把手拉到上胸，肘贴身侧。','底端夹背 1 秒，慢慢放回手臂完全伸直、背阔有拉伸。'],
+    err:'身体大幅后仰甩重量、用手臂硬拽（窄握最易犯）、耸肩。'},
+  dbRow:{cn:'上斜胸靠哑铃划船',en:'Incline Chest-Supported Dumbbell Row',sets:'3 × 10–12 / 侧',day:'C',muscle:'背阔肌、肱二头肌 · 上斜凳+哑铃',img:'https://wger.de/media/exercise-images/1283/e7262f70-7512-408a-8d00-4c499ef632fc.jpg.400x400_q85.jpg',src:'wger / carlos3c',video:null,
+    steps:['凳子调 45°，趴上去胸口贴垫，头略悬在边缘上方。','双手各握哑铃自然下垂，腹部收紧、肩膀放松。','把哑铃往肚脐方向拉，顶点夹背 1 秒。','慢慢放回起始位。'],
+    err:'耸肩、甩身体带重量、顶点不夹背。胸口贴垫就是不让你借力。'},
+  krocRow:{cn:'科洛克划船',en:'Kroc Row',sets:'3 × 12 / 侧',day:'C',muscle:'背阔肌、斜方肌 · 哑铃+凳',img:null,video:null,
+    steps:['一手撑凳身体近水平，另一手握较重哑铃自然下垂。','把哑铃拉到髋部，背阔发力顶点夹背。','允许身体轻微辅助晃动，但别整个身子转起来。','控制着放下换手。'],
+    err:'身体大幅旋转、拉不到髋部、纯手臂拽。松技术≠乱甩。'},
+  curl:{cn:'坐姿哑铃弯举',en:'Seated Dumbbell Curls',sets:'3 × 12',day:'C',muscle:'肱二头肌 · 哑铃',img:null,video:null,
+    steps:['坐稳后背贴紧，双手握哑铃垂在体侧。','大臂夹紧不动，弯肘把哑铃举到肩高。','举起时顺带转手腕（掌心朝上）顶峰收缩更强。','慢慢放回，身体别晃。'],
+    err:'大臂前伸借力、靠腰甩、下放太快。肘往前跑力量就到肩膀了。'},
+  sidePlank:{cn:'动态侧平板',en:'Dynamic side plank',sets:'3 × 10 / 侧',day:'C',muscle:'腹斜肌、核心 · 徒手',img:null,video:null,
+    steps:['侧卧肘撑地，身体从脚到头成一条直线。','髋部缓慢下降接近地面再抬起。','全程腹部收紧、腰别塌，速度放慢。','做完换另一侧。'],
+    err:'髋部前后旋转、身体不成直线、靠惯性弹。'},
+  halfPulldown:{cn:'单臂半跪高位下拉',en:'1-Arm Half-Kneeling Lat Pulldown',sets:'3 × 10 / 侧',day:'D',muscle:'背阔肌 · 龙门架',img:null,video:null,
+    steps:['在滑轮前单膝跪地，另一腿蹲着保持稳定。','单手握把手，先沉肩再把手肘下拉到肩高。','躯干别旋转借力，慢慢放回。'],
+    err:'身体转圈借力、耸肩、手臂硬拽。'},
+  sumo:{cn:'哑铃相扑硬拉',en:'Dumbbell sumo deadlift',sets:'3 × 10',day:'D',muscle:'臀大肌、腘绳肌 · 哑铃',img:null,video:null,
+    steps:['双脚宽站脚尖略外展，哑铃放两脚之间地上。','臀部后坐胸口朝前，双手握铃背挺直。','脚踩地靠臀腿站直，哑铃沿腿前侧上升。','顶端停一下，臀部后坐慢慢放回。'],
+    err:'弯腰驼背（最危险）、哑铃离身体太远。背始终直，重量贴腿走。'},
+  spider:{cn:'蜘蛛弯举',en:'Spider Curl',sets:'3 × 12',day:'D',muscle:'肱二头肌 · 上斜凳+哑铃',img:null,video:null,
+    steps:['趴在 45° 上斜凳，双手握哑铃垂在凳两侧。','大臂不动，只弯肘把哑铃朝头顶方向举。','顶端收紧二头，慢慢放回。'],
+    err:'大臂抬起借力、耸肩、下放太快。角度刺激集中，重量别贪大。'},
+  rollout:{cn:'杠铃腹肌滚轮',en:'Barbell Ab Rollout',sets:'3 × 8–10',day:'D',muscle:'核心、腹直肌 · 杠铃/龙门架',img:'https://wger.de/media/exercise-images/41/34b37423-269f-43d4-9d29-d2a90eeaa6b4.png.400x400_q85.png',src:'wger（AI 示意图）',video:null,
+    steps:['跪在软垫上，双手与肩同宽握杠（掌心朝下）。','腹臀收紧，缓慢把杠向前滚，身体伸成一条直线。','滚到能控制的最远处——腰一塌就到极限了。','靠腹部把杠拉回，同时抬臀回起点。'],
+    err:'腰部下塌（会伤腰）、靠手臂硬拉、滚太远失控。新手先从小幅度开始。'},
+  treadmill:{cn:'跑步机快走',en:'Treadmill Walking',sets:'8–12 分钟',day:'A',muscle:'心肺、热量消耗 · 跑步机',img:null,video:null,
+    steps:['坡度 3–5、速度 5–6 km/h 快走。','抬头挺胸自然摆臂，微微出汗。','强度：能说话但不能唱歌。'],
+    err:'抓扶手（姿势变形）、速度过快。膝盖不适就降速或全程快走。'},
+  inclineWalk:{cn:'跑步机坡度走',en:'Incline Walking',sets:'8–10 分钟',day:'B',muscle:'心肺、热量消耗 · 跑步机',img:null,video:null,
+    steps:['坡度 4–6 快走，对膝盖冲击小。','心率上来即可，不用跑。'],
+    err:'坡度过高导致身体前倾抓扶手。宁可降坡保持直立。'},
+  intervals:{cn:'跑步机间歇',en:'Treadmill Intervals',sets:'快走1分+慢跑30秒 ×8',day:'D',muscle:'心肺、热量消耗 · 跑步机',img:null,video:null,
+    steps:['先快走 3 分钟热身。','快走 1 分钟（5.5–6）→ 慢跑 30 秒（7–8），循环 8 组。','最后走 2 分钟收尾。'],
+    err:'一上来猛跑、抓扶手、结束立刻坐下。膝盖不适就全程快走。'}
+};
+const DAYS={
+  1:{n:'Day A',t:'上肢推 + 核心',eq:'卧推架 · 哑铃 · 跑步机',list:['inclineBench','arnold','tricepExt','levitation','treadmill']},
+  2:{n:'Day B',t:'下肢',eq:'史密斯架 · 哑铃 · 跑步机',list:['hackSquat','lunge','pauseHack','calfRaise','inclineWalk']},
+  4:{n:'Day C',t:'上肢拉 + 核心',eq:'高位下拉 · 龙门架 · 哑铃',list:['pulldown','dbRow','krocRow','curl','sidePlank']},
+  5:{n:'Day D',t:'全身 + 间歇有氧',eq:'龙门架 · 哑铃 · 跑步机',list:['halfPulldown','sumo','spider','rollout','intervals']}
+};
+const WEEK=[{n:'周一',d:1},{n:'周二',d:2},{n:'周三',d:3},{n:'周四',d:4},{n:'周五',d:5},{n:'周六',d:6},{n:'周日',d:0}];
+const TASKS=[{id:'train',t:'完成训练',d:'当天动作全部做完',pts:10},{id:'diet',t:'饮食按结构吃',d:'蛋白够、主食七分、无含糖饮料',pts:5},{id:'water',t:'喝水 2L',d:'约 4 瓶 500ml',pts:3},{id:'sleep',t:'23:30 前睡',d:'睡够是恢复的一半',pts:2}];
+const REWARDS=[{icon:'🍜',name:'一顿自由餐',cond:'连续打卡 7 天',type:'streak',goal:7},{icon:'👕',name:'新运动 T 恤',cond:'累计 150 分',type:'total',goal:150},{icon:'🎧',name:'运动耳机',cond:'累计 400 分',type:'total',goal:400},{icon:'👟',name:'新跑鞋',cond:'累计 800 分',type:'total',goal:800},{icon:'🎬',name:'电影 / 按摩',cond:'单周 4 练达成 3 次',type:'weeks',goal:3}];
+const START='2026-12-01',START_WEIGHT=74;
+const KEY='fatloss_os_v1',WKEY='fatloss_os_weight_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+let weightData=JSON.parse(localStorage.getItem(WKEY)||'{}');
+let calYear,calMonth;(function(){const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();})();
+
+/* ========== 工具 ========== */
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayPts(rec){if(!rec)return 0;let p=0;TASKS.forEach(t=>{if(rec[t.id])p+=t.pts});return p;}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200);}
+function totalPts(){let s=0;for(const k in data)s+=dayPts(data[k]);return s;}
+function calcStreak(){let n=0;const d=new Date();while(true){const k=dateStr(d);if(data[k]&&dayPts(data[k])>0){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+function weekTrain(){const now=new Date(),day=(now.getDay()+6)%7,m=new Date(now);m.setDate(now.getDate()-day);let c=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);if(data[dateStr(d)]&&data[dateStr(d)].train)c++;}return c;}
+function perfectWeeks(){let c=0;const byWeek={};Object.keys(data).sort().forEach(k=>{const d=new Date(k+'T00:00:00'),day=(d.getDay()+6)%7,m=new Date(d);m.setDate(d.getDate()-day);const wk=dateStr(m);byWeek[wk]=(byWeek[wk]||0)+(data[k].train?1:0);});Object.values(byWeek).forEach(v=>{if(v>=4)c++});return c;}
+function weightKeys(){return Object.keys(weightData).sort();}
+function avg7(){const ks=weightKeys().slice(-7);return ks.length?ks.reduce((s,k)=>s+weightData[k],0)/ks.length:null;}
+
+/* ========== 导航 ========== */
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('page-'+b.dataset.page).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+function gotoLib(){document.querySelector('nav button[data-page="library"]').click();}
+
+/* ========== 今日页 ========== */
+function renderToday(){
+  const tk=todayStr(),dow=new Date().getDay(),day=DAYS[dow];
+  document.getElementById('todayDate').textContent=tk+' · '+'周'+'日一二三四五六'[dow];
+  if(!data[tk])data[tk]={};const rec=data[tk];
+  if(day){
+    document.getElementById('todayTitle').textContent='今日训练 · '+day.n+' '+day.t;
+    document.getElementById('todayWorkout').innerHTML=`<div class="daycard"><div class="dh"><b>${day.n} · ${day.t}</b><span>${day.eq}</span></div>
+      <div class="tasklist">${day.list.map(id=>{const e=EX[id];const done=!!(rec.exDone||[]).includes(id);
+        return `<div class="titem ${done?'done':''}" onclick="toggleEx('${id}')"><span class="box">${done?'✓':''}</span><span class="tn">${e.cn}<small>${e.en} · ${e.sets}</small></span><span class="link" onclick="event.stopPropagation();openEx('${id}')">图解</span></div>`;
+      }).join('')}</div><p class="note">勾选完成的动作，全部勾完会自动记一次训练打卡（+10 分）。点「图解」跳到动作库。</p></div>`;
+  }else{
+    document.getElementById('todayTitle').textContent='今日休息';
+    document.getElementById('todayWorkout').innerHTML='<div class="tip">今天是休息日。可以快走 30–45 分钟，或者什么都不做——休息也是计划的一部分。别把「休息」当成断签：照常打卡饮食、喝水、早睡，连续天数就不会断。</div>';
+  }
+  document.getElementById('taskGrid').innerHTML=TASKS.map(t=>{const done=!!rec[t.id];
+    return `<div class="titem ${done?'done':''}" onclick="toggle('${t.id}')"><span class="box">${done?'✓':''}</span><span class="tn">${t.t}<small>${t.d}</small></span><span class="pts">+${t.pts}</span></div>`;
+  }).join('');
+  document.getElementById('todayTotal').textContent='今日已得 '+dayPts(rec)+' 分（满勤 20 分）';
+}
+function toggleEx(id){
+  const tk=todayStr();if(!data[tk])data[tk]={};
+  if(!data[tk].exDone)data[tk].exDone=[];
+  const i=data[tk].exDone.indexOf(id);
+  if(i>=0)data[tk].exDone.splice(i,1);else data[tk].exDone.push(id);
+  const dow=new Date().getDay(),day=DAYS[dow];
+  if(day&&day.list.every(x=>(data[tk].exDone||[]).includes(x))&&!data[tk].train){data[tk].train=true;toast('全部动作完成！训练打卡 +10 分 💪');}
+  save();renderToday();renderHeader();renderStats();
+}
+function toggle(id){
+  const tk=todayStr();if(!data[tk])data[tk]={};
+  const before=dayPts(data[tk]);data[tk][id]=!data[tk][id];
+  if(!TASKS.some(t=>data[tk][t.id])&&!(data[tk].exDone||[]).length)delete data[tk];
+  save();renderToday();renderHeader();renderStats();
+  if(dayPts(data[tk])>before){const s=calcStreak();if(s===7)toast('连续 7 天！自由餐解锁 🎉');else if(s===3)toast('连续 3 天 +5 分！');}
+}
+
+/* ========== 训练计划页 ========== */
+function renderPlan(){
+  document.getElementById('weekGrid').innerHTML=WEEK.map(w=>{const day=DAYS[w.d],isToday=new Date().getDay()===w.d;
+    return `<div class="wd ${isToday?'today':''} ${day?'':'rest'}"><b>${w.n}</b>${day?day.t:'休息'}</div>`;
+  }).join('');
+  document.getElementById('planDays').innerHTML=Object.keys(DAYS).map(k=>{const day=DAYS[k];
+    return `<div class="daycard"><div class="dh"><b>${day.n} · ${day.t}</b><span>约 55–60 分钟 <span class="tag">${day.eq}</span></span></div>
+      <table><thead><tr><th style="width:36%">动作</th><th style="width:18%">组×次</th><th>要领（点动作看图解）</th></tr></thead><tbody>
+      ${day.list.map(id=>{const e=EX[id];return `<tr><td><span class="link" onclick="openEx('${id}')">${e.cn}</span><span class="exsmall">${e.en}</span></td><td>${e.sets}</td><td>${e.steps[0]}</td></tr>`;}).join('')}
+      </tbody></table></div>`;
+  }).join('');
+}
+
+/* ========== 动作库页 ========== */
+function renderLibrary(){
+  let html='';
+  Object.keys(DAYS).forEach(k=>{const day=DAYS[k];
+    html+=`<h3>${day.n} · ${day.t}</h3>`;
+    day.list.forEach((id,idx)=>{const e=EX[id];
+      const vis=e.img?`<img src="${e.img}" alt="${e.cn}" loading="lazy"><div class="src" style="font-size:10px;color:#9ca3af">图源 ${e.src||'wger'}</div>`:
+        `<div class="ph">动作库暂无实拍图<br>按步骤做即可</div>`;
+      const vids=Array.isArray(e.video)?e.video:(e.video?[e.video]:[]);
+      const vhtml=vids.map((v,i)=>`<a href="${v}" target="_blank" rel="noopener">▶ 实拍视频${vids.length>1?' '+(i+1):''}</a>`).join('');
+      html+=`<div class="excard" id="ex-${id}"><div class="exhead" onclick="this.parentNode.classList.toggle('open')">
+        <b><span class="num">${idx+1}</span>${e.cn}<span class="exsmall">${e.en} · ${e.sets}</span></b><span class="arrow">▶</span></div>
+        <div class="exbody"><div class="exbody-grid"><div class="visual">${vis}${vhtml}</div>
+        <div class="steps"><ol>${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
+        <div class="err"><b>常见错误：</b>${e.err}</div><div class="musc">目标肌：${e.muscle}</div></div></div></div></div>`;
+    });
+  });
+  document.getElementById('libraryList').innerHTML=html+
+    '<div class="tip">wger 图片或视频加载不出来（国内网络可能慢）时，用动作英文名去 B 站搜，比如「Arnold Shoulder Press 教程」。</div>';
+}
+function openEx(id){
+  gotoLib();
+  setTimeout(()=>{const el=document.getElementById('ex-'+id);if(el){el.classList.add('open');el.scrollIntoView({behavior:'smooth',block:'center'});}},80);
+}
+
+/* ========== 数据&奖励页 ========== */
+function renderStats(){
+  const tp=totalPts(),st=calcStreak(),wt=weekTrain(),pw=perfectWeeks();
+  document.getElementById('rewardList').innerHTML=REWARDS.map(r=>{const cur=r.type==='streak'?st:r.type==='total'?tp:pw,ok=cur>=r.goal,pct=Math.min(100,Math.round(cur/r.goal*100));
+    return `<div class="reward ${ok?'unlocked':''}"><div class="icon">${r.icon}</div><div class="info"><div class="name">${r.name}</div><div class="cond">${r.cond} · 当前 ${cur}/${r.goal}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div></div><div class="status">${ok?'已解锁 ✓':pct+'%'}</div></div>`;
+  }).join('');
+  renderCalendar();renderWeight();
+}
+function shiftMonth(n){calMonth+=n;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function renderCalendar(){
+  document.getElementById('calTitle').textContent=calYear+' 年 '+(calMonth+1)+' 月';
+  const firstDow=(new Date(calYear,calMonth,1).getDay()+6)%7,days=new Date(calYear,calMonth+1,0).getDate(),tk=todayStr(),now=new Date();
+  let html='';for(let i=0;i<firstDow;i++)html+='<div></div>';
+  for(let d=1;d<=days;d++){const k=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const pts=dayPts(data[k]),train=!!(data[k]&&data[k].train);
+    const cls=[train?'train':pts?'has':'',k===tk?'today':'',new Date(calYear,calMonth,d)>now?'future':''].join(' ');
+    html+=`<div class="cell ${cls}"><div class="day">${d}</div><div class="pts">${pts||'·'}</div></div>`;}
+  document.getElementById('calendar').innerHTML=html;
+}
+function saveWeight(){const el=document.getElementById('weightInput'),v=parseFloat(el.value);
+  if(!v||v<30||v>200){toast('请输入 30–200 之间的体重');return;}
+  weightData[todayStr()]=v;localStorage.setItem(WKEY,JSON.stringify(weightData));el.value='';renderWeight();renderHeader();toast('已记录 '+v.toFixed(1)+' kg');}
+function delWeight(k){delete weightData[k];localStorage.setItem(WKEY,JSON.stringify(weightData));renderWeight();renderHeader();}
+function renderWeight(){
+  const ks=weightKeys(),a=avg7(),last=ks.length?weightData[ks[ks.length-1]]:null,diff=last!==null?last-START_WEIGHT:null;
+  const cell=(v,k,c='')=>`<div class="wstat ${c}"><div class="v">${v}</div><div class="k">${k}</div></div>`;
+  document.getElementById('weightStats').innerHTML=cell(last!==null?last.toFixed(1):'—','最新体重 kg')+cell(a!==null?a.toFixed(1):'—','近 7 次平均 kg')+cell(diff!==null?(diff>0?'+':'')+diff.toFixed(1):'—','较起始变化 kg',diff!==null?(diff<0?'down':diff>0?'up':''):'');
+  const chart=document.getElementById('weightChart');
+  if(ks.length<2){chart.innerHTML='<p class="note">记录满 2 天就显示趋势曲线。</p>';}
+  else{const vals=ks.map(k=>weightData[k]),min=Math.min(...vals,START_WEIGHT)-0.8,max=Math.max(...vals,START_WEIGHT)+0.8,W=680,H=200,P=34;
+    const X=i=>P+i*(W-2*P)/(ks.length-1),Y=v=>H-P-(v-min)/(max-min)*(H-2*P);
+    const pts=vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),sy=Y(START_WEIGHT).toFixed(1);
+    const dots=vals.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" fill="#fff" stroke="#0f766e" stroke-width="2"/>`).join('');
+    const labels=ks.map((k,i)=>(i===0||i===ks.length-1||ks.length<=8)?`<text x="${X(i).toFixed(1)}" y="${H-8}" font-size="11" fill="#6b7280" text-anchor="middle">${k.slice(5)}</text>`:'').join('');
+    chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="${P}" y1="${sy}" x2="${W-P}" y2="${sy}" stroke="#d97706" stroke-dasharray="5 4"/><text x="${P+4}" y="${(+sy-6)}" font-size="11" fill="#b45309">起始 ${START_WEIGHT}</text><polyline points="${pts}" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}</svg>`;}
+  document.getElementById('weightList').innerHTML=ks.length?ks.slice().reverse().map(k=>{const v=weightData[k],d=v-START_WEIGHT,ds=Math.abs(d)<0.05?'':`<span style="font-size:10px;font-weight:400;color:${d<0?'#059669':'#b45309'}"> (${d>0?'+':''}${d.toFixed(1)})</span>`;return `<div class="wrow"><span class="date">${k}</span><span class="val">${v.toFixed(1)} kg${ds}</span><button class="del" onclick="delWeight('${k}')">×</button></div>`;}).join(''):'<p class="note">还没有体重记录。</p>';
+  const inp=document.getElementById('weightInput');if(weightData[todayStr()]&&!inp.value)inp.value=weightData[todayStr()];
+}
+function exportData(){const out={app:'FatLoss OS',start:START,startWeight:START_WEIGHT,checkin:data,weight:weightData};
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='FatLoss_OS_'+todayStr()+'.json';a.click();URL.revokeObjectURL(a.href);}
+function resetData(){if(confirm('确定清空所有打卡和体重记录？不可撤销。')){data={};weightData={};save();localStorage.setItem(WKEY,JSON.stringify(weightData));renderAll();toast('已清空');}}
+
+/* ========== 头部 ========== */
+function renderHeader(){
+  document.getElementById('hPts').textContent=totalPts();
+  document.getElementById('hStreak').textContent=calcStreak();
+  document.getElementById('hWeek').textContent=weekTrain()+'/4';
+  const ks=weightKeys();document.getElementById('hWeight').textContent=ks.length?weightData[ks[ks.length-1]].toFixed(1):'74.0';
+}
+function renderAll(){renderHeader();renderToday();renderPlan();renderLibrary();renderStats();}
+renderAll();
+</script>
+</body>
+</html>
