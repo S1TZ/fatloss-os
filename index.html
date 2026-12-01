@@ -507,6 +507,17 @@ function renderHeader(){
 }
 function renderAll(){renderHeader();renderToday();renderPlan();renderLibrary();renderStats();}
 renderAll();
+/* 跨天自动刷新：页面挂着过夜也会自动切到新一天 */
+let lastDay=todayStr();
+setInterval(()=>{
+  const t=todayStr();
+  if(t!==lastDay){
+    lastDay=t;
+    const n=new Date();calYear=n.getFullYear();calMonth=n.getMonth();
+    renderAll();
+    toast('新的一天：'+t+'，数据已更新');
+  }
+},60000);
 </script>
 </body>
 </html>
