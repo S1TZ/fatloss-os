@@ -150,6 +150,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 14px 0}
 .restbtn{background:#fff;color:var(--accent);border:1px solid #99f6e4;border-radius:7px;padding:4px 8px;font-size:11px;font-family:inherit;font-weight:700;cursor:pointer;white-space:nowrap;flex:none}
 .restbtn:hover{background:var(--accent-soft)}
 .restbtn.zero{color:var(--muted);border-color:var(--line)}
+.restchip{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
 .restbar{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(18px);width:min(420px,calc(100% - 28px));background:#111827;color:#fff;border-radius:13px;padding:12px 15px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:98}
 .restbar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .restbar .rt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;opacity:.9}
@@ -555,6 +556,29 @@ function gotoPlanWarmup(){gotoSection('练前热身');}
 function gotoPlanCooldown(){gotoSection('练后拉伸');}
 
 /* ========== 今日页 ========== */
+function nextTrainingDay(){
+  const dow=new Date().getDay();
+  for(let i=1;i<=7;i++){const d=(dow+i)%7;if(DAYS[d])return {d:d,w:'周'+'日一二三四五六'[d]};}
+  return null;
+}
+function restChip(id){return `<span class="restchip">组间 ${restLabel(id)}</span>`;}
+function restBtn(id,stop){const r=restOf(id);
+  return `<button class="restbtn ${r===0?'zero':''}" onclick="${stop?'event.stopPropagation();':''}restClick('${id}')">⏱ ${r?r+'s':'连续'}</button>`;}
+/* 训练日：组间休息直接贴在动作行右边，可勾选 */
+function workoutRow(id,done){
+  const e=EX[id];
+  return `<div class="titem ${done?'done':''}" onclick="toggleEx('${id}')"><span class="box">${done?'✓':''}</span>
+    <span class="tn">${e.cn}<small>${e.en} · ${e.sets}</small></span>
+    ${restChip(id)}${restBtn(id,true)}
+    <span class="link" onclick="event.stopPropagation();openEx('${id}')">图解</span></div>`;
+}
+/* 休息日预览：只读动作行，同样把组间休息贴在边上 */
+function previewRow(id){
+  const e=EX[id];
+  return `<div class="titem" style="cursor:default"><span class="tn">${e.cn}<small>${e.en} · ${e.sets}</small></span>
+    ${restChip(id)}${restBtn(id,false)}
+    <span class="link" onclick="openEx('${id}')">图解</span></div>`;
+}
 function renderToday(){
   const tk=todayStr(),dow=new Date().getDay(),day=DAYS[dow];
   document.getElementById('todayDate').textContent=tk+' · '+'周'+'日一二三四五六'[dow];
@@ -563,12 +587,16 @@ function renderToday(){
   if(day){
     document.getElementById('todayTitle').textContent='今日训练 · '+day.n+' '+day.t;
     document.getElementById('todayWorkout').innerHTML=`<div class="daycard"><div class="dh"><b>${day.n} · ${day.t}</b><span>${day.eq}</span></div>
-      <div class="tasklist">${day.list.map(id=>{const e=EX[id];const done=!!(rec.exDone||[]).includes(id);const r=restOf(id);
-        return `<div class="titem ${done?'done':''}" onclick="toggleEx('${id}')"><span class="box">${done?'✓':''}</span><span class="tn">${e.cn}<small>${e.en} · ${e.sets} · 组间 ${restLabel(id)}</small></span><button class="restbtn ${r===0?'zero':''}" onclick="event.stopPropagation();restClick('${id}')">⏱ ${r?r+'s':'连续'}</button><span class="link" onclick="event.stopPropagation();openEx('${id}')">图解</span></div>`;
-      }).join('')}</div><p class="note">勾选完成的动作，全部勾完会自动记一次训练打卡（+10 分）。点「图解」看要领，点 ⏱ 开组间休息倒计时；练完别忘勾「练后拉伸」+2 分。</p></div>`;
+      <div class="tasklist">${day.list.map(id=>workoutRow(id,!!(rec.exDone||[]).includes(id))).join('')}</div>
+      <p class="note">每个动作右边就是它的组间休息，点 ⏱ 开倒计时。动作全部勾完会自动记训练打卡（+10 分）；练完别忘勾「练后拉伸」+2 分。</p></div>`;
   }else{
+    const nx=nextTrainingDay();
     document.getElementById('todayTitle').textContent='今日休息';
-    document.getElementById('todayWorkout').innerHTML='<div class="tip">今天是休息日。可以快走 30–45 分钟，或者什么都不做——休息也是计划的一部分。别把「休息」当成断签：照常打卡饮食、喝水、早睡，连续天数就不会断。</div>';
+    document.getElementById('todayWorkout').innerHTML=
+      '<div class="tip">今天是休息日。可以快走 30–45 分钟，或者什么都不做——休息也是计划的一部分。别把「休息」当成断签：照常打卡饮食、喝水、早睡，连续天数就不会断。</div>'+
+      `<div class="daycard"><div class="dh"><b>下一个训练日预览 · ${nx.w} ${DAYS[nx.d].n} ${DAYS[nx.d].t}</b><span>今天不用练，只是让你找得到计时器</span></div>
+      <div class="tasklist">${DAYS[nx.d].list.map(id=>previewRow(id)).join('')}</div>
+      <p class="note">每个动作右侧都标了组间休息秒数，点 ⏱ 现在就能试计时器。<span class="link" onclick="gotoSection('四个训练日')">看全部四天的动作表</span></p></div>`;
   }
   document.getElementById('taskGrid').innerHTML=TASKS.map(t=>{const done=!!rec[t.id];
     return `<div class="titem ${done?'done':''}" onclick="toggle('${t.id}')"><span class="box">${done?'✓':''}</span><span class="tn">${t.t}<small>${t.d}</small></span><span class="pts">+${t.pts}</span></div>`;
@@ -600,7 +628,7 @@ function renderPlan(){
   document.getElementById('planDays').innerHTML=Object.keys(DAYS).map(k=>{const day=DAYS[k];
     return `<div class="daycard"><div class="dh"><b>${day.n} · ${day.t}</b><span>约 55–60 分钟 <span class="tag">${day.eq}</span></span></div>
       <table><thead><tr><th style="width:34%">动作</th><th style="width:17%">组×次</th><th style="width:14%">组间休息</th><th>要领（点动作看图解）</th></tr></thead><tbody>
-      ${day.list.map(id=>{const e=EX[id];return `<tr><td><span class="link" onclick="openEx('${id}')">${e.cn}</span><span class="exsmall">${e.en}</span></td><td>${e.sets}</td><td><b>${restLabel(id)}</b></td><td>${e.steps[0]}</td></tr>`;}).join('')}
+      ${day.list.map(id=>{const e=EX[id];return `<tr><td><span class="link" onclick="openEx('${id}')">${e.cn}</span><span class="exsmall">${e.en}</span></td><td>${e.sets}</td><td>${restChip(id)} ${restBtn(id,false)}</td><td>${e.steps[0]}</td></tr>`;}).join('')}
       </tbody></table></div>`;
   }).join('');
   renderRestDetail();
@@ -610,7 +638,7 @@ function renderRestDetail(){
   if(!day){el.innerHTML='<div class="tip">今天是休息日，不用计时。想动一动就快走 30–45 分钟，不用管组间休息。</div>';return;}
   el.innerHTML=`<h3>今天 · ${day.n} ${day.t} 的休息秒数</h3><table><thead><tr><th>动作</th><th style="width:22%">组×次</th><th style="width:22%">组间休息</th></tr></thead><tbody>`+
     day.list.map(id=>`<tr><td>${EX[id].cn}</td><td>${EX[id].sets}</td><td><b>${restLabel(id)}</b></td></tr>`).join('')+
-    '</tbody></table><p class="note">在「今日」页点动作右侧的 ⏱ 可以一键开对应秒数的倒计时。</p>';
+    '</tbody></table><p class="note">「今日」页、下方四天动作表、动作库里，每个动作右边都贴着它的组间休息秒数和 ⏱，点哪个就按那个动作的秒数计时。</p>';
 }
 function renderCooldown(){
   const dow=new Date().getDay();
@@ -638,7 +666,7 @@ function renderLibrary(){
         <b><span class="num">${idx+1}</span>${e.cn}<span class="exsmall">${e.en} · ${e.sets}</span></b><span class="arrow">▶</span></div>
         <div class="exbody"><div class="exbody-grid"><div class="visual">${vis}${vhtml}</div>
         <div class="steps"><ol>${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
-        <div class="err"><b>常见错误：</b>${e.err}</div><div class="musc">目标肌：${e.muscle} · 组间休息：${restLabel(id)}</div></div></div></div></div>`;
+        <div class="err"><b>常见错误：</b>${e.err}</div><div class="musc" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">目标肌：${e.muscle} ${restChip(id)} ${restBtn(id,false)}</div></div></div></div></div>`;
     });
   });
   document.getElementById('libraryList').innerHTML=html+
