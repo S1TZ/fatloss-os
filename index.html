@@ -151,6 +151,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 14px 0}
 .restbtn:hover{background:var(--accent-soft)}
 .restbtn.zero{color:var(--muted);border-color:var(--line)}
 .restchip{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+#editDate{width:165px}
 .restbar{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(18px);width:min(420px,calc(100% - 28px));background:#111827;color:#fff;border-radius:13px;padding:12px 15px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:98}
 .restbar.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .restbar .rt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;opacity:.9}
@@ -329,9 +330,29 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 14px 0}
     </ul>
     <div class="actions">
       <button class="btn" onclick="exportData()">导出记录</button>
+      <button class="btn ghost" onclick="importData()">导入备份</button>
       <button class="btn ghost" onclick="resetData()">清空数据</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="handleImport(event)">
     </div>
-    <p class="note">数据只存在本设备浏览器。换设备请先导出。</p>
+    <div class="warn"><strong>数据只存在当前浏览器，不上传服务器。</strong>在手机上打完卡、回电脑上看，是看不到那份记录的——两边各存各的，不是「丢了」。想在哪儿看就固定用哪个入口（同一个链接 + 同一个浏览器），别用无痕模式、别清浏览器数据。换设备或清理前先「导出记录」，新设备再「导入备份」；手机上建议把链接「添加到主屏幕」，每次从同一个图标进。</div>
+  </section>
+  <section>
+    <h2>补记 / 修改任意一天</h2>
+    <p class="note" style="margin-top:0">在别的设备上打了卡，或忘了点？选日期 → 载入 → 勾上做到的项 → 保存。连续天数、积分和日历会自动重算。</p>
+    <div class="winput">
+      <input type="date" id="editDate">
+      <button class="btn" onclick="loadEditDay()">载入这天</button>
+    </div>
+    <div class="tasklist" id="editTasks"></div>
+    <div class="actions"><button class="btn" onclick="saveEditDay()">保存这天的打卡</button></div>
+    <h3>补记那天早上称的体重</h3>
+    <div class="winput">
+      <input type="number" id="editWeight" step="0.1" min="30" max="200" placeholder="空腹体重">
+      <span class="unit">kg</span>
+      <button class="btn" onclick="saveEditWeight()">补记体重</button>
+      <button class="btn ghost" onclick="delEditWeight()">删除</button>
+    </div>
+    <p class="note">只有早起空腹称的数才有可比性，晚上称的别往里记。</p>
   </section>
 </div>
 
@@ -533,7 +554,13 @@ function dayPts(rec){if(!rec)return 0;let p=0;TASKS.forEach(t=>{if(rec[t.id])p+=
 function save(){localStorage.setItem(KEY,JSON.stringify(data));}
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200);}
 function totalPts(){let s=0;for(const k in data)s+=dayPts(data[k]);return s;}
-function calcStreak(){let n=0;const d=new Date();while(true){const k=dateStr(d);if(data[k]&&dayPts(data[k])>0){n++;d.setDate(d.getDate()-1);}else break;}return n;}
+function calcStreak(){
+  let n=0;const d=new Date();
+  /* 今天还没打卡时从昨天起算，否则白天打开会误显示「连续 0 天」 */
+  if(!(data[dateStr(d)]&&dayPts(data[dateStr(d)])>0))d.setDate(d.getDate()-1);
+  while(true){const k=dateStr(d);if(data[k]&&dayPts(data[k])>0){n++;d.setDate(d.getDate()-1);}else break;}
+  return n;
+}
 function weekTrain(){const now=new Date(),day=(now.getDay()+6)%7,m=new Date(now);m.setDate(now.getDate()-day);let c=0;for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);if(data[dateStr(d)]&&data[dateStr(d)].train)c++;}return c;}
 function perfectWeeks(){let c=0;const byWeek={};Object.keys(data).sort().forEach(k=>{const d=new Date(k+'T00:00:00'),day=(d.getDay()+6)%7,m=new Date(d);m.setDate(d.getDate()-day);const wk=dateStr(m);byWeek[wk]=(byWeek[wk]||0)+(data[k].train?1:0);});Object.values(byWeek).forEach(v=>{if(v>=4)c++});return c;}
 function weightKeys(){return Object.keys(weightData).sort();}
@@ -715,6 +742,53 @@ function renderWeight(){
   document.getElementById('weightList').innerHTML=ks.length?ks.slice().reverse().map(k=>{const v=weightData[k],d=v-START_WEIGHT,ds=Math.abs(d)<0.05?'':`<span style="font-size:10px;font-weight:400;color:${d<0?'#059669':'#b45309'}"> (${d>0?'+':''}${d.toFixed(1)})</span>`;return `<div class="wrow"><span class="date">${k}</span><span class="val">${v.toFixed(1)} kg${ds}</span><button class="del" onclick="delWeight('${k}')">×</button></div>`;}).join(''):'<p class="note">还没有体重记录。</p>';
   const inp=document.getElementById('weightInput');if(weightData[todayStr()]&&!inp.value)inp.value=weightData[todayStr()];
 }
+/* ========== 补记 & 备份（数据只存本地，换设备/清缓存后靠这个找回来） ========== */
+function editDay(){return document.getElementById('editDate').value||todayStr();}
+function loadEditDay(){
+  const d=editDay(),rec=data[d]||{};
+  document.getElementById('editTasks').innerHTML=TASKS.map(t=>
+    `<div class="titem ${rec[t.id]?'done':''}" onclick="toggleEditRow(this)"><span class="box">${rec[t.id]?'✓':''}</span><span class="tn">${t.t}<small>${t.d}</small></span><span class="pts">+${t.pts}</span></div>`).join('');
+  document.getElementById('editWeight').value=weightData[d]||'';
+}
+function toggleEditRow(el){el.classList.toggle('done');el.querySelector('.box').textContent=el.classList.contains('done')?'✓':'';}
+function saveEditDay(){
+  const d=editDay(),rows=[...document.querySelectorAll('#editTasks .titem')];
+  if(!rows.length){toast('先点「载入这天」');return;}
+  if(!data[d])data[d]={};
+  rows.forEach((row,i)=>{data[d][TASKS[i].id]=row.classList.contains('done');});
+  if(!TASKS.some(t=>data[d][t.id])&&!(data[d].exDone||[]).length)delete data[d];
+  save();renderAll();loadEditDay();toast('已保存 '+d+' 的打卡');
+}
+function saveEditWeight(){
+  const d=editDay(),v=parseFloat(document.getElementById('editWeight').value);
+  if(!v||v<30||v>200){toast('请输入 30–200 之间的体重');return;}
+  weightData[d]=v;localStorage.setItem(WKEY,JSON.stringify(weightData));
+  renderAll();toast('已补记 '+d+' 体重 '+v.toFixed(1)+' kg');
+}
+function delEditWeight(){
+  const d=editDay();if(weightData[d]===undefined){toast('这天没有体重记录');return;}
+  if(confirm('删除 '+d+' 的体重记录？')){delete weightData[d];localStorage.setItem(WKEY,JSON.stringify(weightData));renderAll();document.getElementById('editWeight').value='';toast('已删除');}
+}
+function importData(){document.getElementById('importFile').click();}
+function handleImport(ev){
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const o=JSON.parse(rd.result);
+      const ci=(o&&o.checkin&&typeof o.checkin==='object')?o.checkin:null;
+      const w=(o&&o.weight&&typeof o.weight==='object')?o.weight:{};
+      if(!ci)throw new Error('bad format');
+      if(!confirm('导入 '+Object.keys(ci).length+' 天打卡、'+Object.keys(w).length+' 条体重。\n与现有记录合并（同一天以导入文件为准）？')){ev.target.value='';return;}
+      Object.keys(ci).forEach(k=>{data[k]=Object.assign({},data[k],ci[k]);});
+      Object.keys(w).forEach(k=>{weightData[k]=w[k];});
+      save();localStorage.setItem(WKEY,JSON.stringify(weightData));
+      renderAll();loadEditDay();toast('导入完成，记录已合并');
+    }catch(e){toast('文件格式不对，请用本应用导出的 JSON');}
+    ev.target.value='';
+  };
+  rd.readAsText(f);
+}
 function exportData(){const out={app:'FatLoss OS',start:START,startWeight:START_WEIGHT,checkin:data,weight:weightData};
   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='FatLoss_OS_'+todayStr()+'.json';a.click();URL.revokeObjectURL(a.href);}
@@ -792,6 +866,8 @@ function beep(){
 }
 function renderAll(){renderHeader();renderToday();renderPlan();renderWarmup();renderMobility();renderCooldown();renderLibrary();renderStats();}
 renderAll();
+document.getElementById('editDate').value=todayStr();
+loadEditDay();
 /* 跨天自动刷新：页面挂着过夜也会自动切到新一天 */
 let lastDay=todayStr();
 setInterval(()=>{
