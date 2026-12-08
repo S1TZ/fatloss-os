@@ -141,6 +141,12 @@ tbody tr:nth-child(even){background:#fafbfd}
 .btn:hover{background:var(--accent2)}
 .btn.ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}
 .actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.backup{margin-top:13px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#f8fafc}
+.backup h3{margin:0 0 6px;font-size:14px}
+.backup .lbl{font-size:12px;font-weight:700;color:var(--muted);margin:11px 0 5px}
+.backup .sum{white-space:pre-wrap;font-size:12px;line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:220px;overflow:auto}
+.backup textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#1f2937;resize:vertical}
+.backup .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .rules{font-size:13px;color:#4b5563}
 .rules li{margin-bottom:5px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:#111827;color:#fff;padding:12px 22px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.2)}
@@ -379,12 +385,26 @@ body.simple .restchip,body.simple .restbtn{display:none}
       <li>断签不扣分，只把连续天数归零——别断一天就放弃整周。</li>
     </ul>
     <div class="actions">
-      <button class="btn" onclick="exportData()">导出记录</button>
-      <button class="btn ghost" onclick="importData()">导入备份</button>
+      <button class="btn" onclick="showBackup()">查看 / 复制记录</button>
+      <button class="btn ghost" onclick="exportData()">下载 JSON 文件</button>
+      <button class="btn ghost" onclick="importData()">导入备份文件</button>
       <button class="btn ghost" onclick="resetData()">清空数据</button>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="handleImport(event)">
     </div>
-    <div class="warn"><strong>数据只存在当前浏览器，不上传服务器。</strong>在手机上打完卡、回电脑上看，是看不到那份记录的——两边各存各的，不是「丢了」。想在哪儿看就固定用哪个入口（同一个链接 + 同一个浏览器），别用无痕模式、别清浏览器数据。换设备或清理前先「导出记录」，新设备再「导入备份」；手机上建议把链接「添加到主屏幕」，每次从同一个图标进。</div>
+    <div class="backup" id="backupPanel" style="display:none">
+      <h3>备份 / 搬迁 · 不依赖下载</h3>
+      <p class="note" style="margin:0 0 6px">手机浏览器（尤其微信内置）常把文件下载拦掉，点了没反应很正常。用这里更稳：复制下面任意一段，发到微信「文件传输助手」或存进备忘录；换设备时粘到最下面导入。</p>
+      <div class="lbl">① 人能看懂的记录（想让教练看进度，就复制这段贴给教练）</div>
+      <div class="sum" id="backupSummary"></div>
+      <div class="row"><button class="btn" onclick="copyText('backupSummary','可读记录')">复制可读记录</button></div>
+      <div class="lbl">② 完整备份文本（用于导回应用，别改动内容）</div>
+      <textarea id="backupJson" rows="7" readonly></textarea>
+      <div class="row"><button class="btn" onclick="copyText('backupJson','备份文本')">复制备份文本</button><button class="btn ghost" onclick="exportData()">仍要下载文件</button><button class="btn ghost" onclick="document.getElementById('backupPanel').style.display='none'">收起</button></div>
+      <div class="lbl">③ 粘贴备份文本导入（换设备 / 恢复数据时）</div>
+      <textarea id="pasteJson" rows="4" placeholder="把上面复制的备份文本粘贴到这里，再点下面的按钮"></textarea>
+      <div class="row"><button class="btn" onclick="importFromText()">从文本导入</button></div>
+    </div>
+    <div class="warn"><strong>数据只存在当前浏览器，不上传服务器，教练也看不到。</strong>在手机上打完卡、回电脑上看，是看不到那份记录的——两边各存各的，不是「丢了」。想在哪儿看就固定用哪个入口（同一个链接 + 同一个浏览器），别用无痕模式、别清浏览器数据。备份优先用「查看 / 复制记录」，别只靠下载文件；手机上建议把链接「添加到主屏幕」，每次从同一个图标进。</div>
   </section>
   <section>
     <h2>补记 / 修改任意一天</h2>
@@ -872,29 +892,78 @@ function delEditWeight(){
   const d=editDay();if(weightData[d]===undefined){toast('这天没有体重记录');return;}
   if(confirm('删除 '+d+' 的体重记录？')){delete weightData[d];localStorage.setItem(WKEY,JSON.stringify(weightData));renderAll();document.getElementById('editWeight').value='';toast('已删除');}
 }
+function backupPayload(){return {app:'FatLoss OS',start:START,startWeight:START_WEIGHT,checkin:data,weight:weightData};}
+function readableText(){
+  const tags={train:'训练',stretch:'拉伸',diet:'饮食',water:'喝水',sleep:'早睡'};
+  const keys=[...new Set([...Object.keys(data),...Object.keys(weightData)])].sort();
+  const L=['FatLoss OS 记录（导出于 '+todayStr()+'）','起始 '+START+' · 起始体重 '+START_WEIGHT.toFixed(1)+' kg',
+    '打卡 '+Object.keys(data).length+' 天｜体重 '+Object.keys(weightData).length+' 条｜累计 '+totalPts()+' 分｜连续 '+calcStreak()+' 天','------------------------'];
+  if(!keys.length)L.push('（暂无记录）');
+  keys.forEach(k=>{
+    const r=data[k]||{},done=TASKS.filter(t=>r[t.id]).map(t=>tags[t.id]||t.t);
+    L.push(k+'  '+(done.length?done.map(x=>x+'✓').join(' '):'未打卡')+'  ('+dayPts(r)+'分)'+(weightData[k]!==undefined?'  '+Number(weightData[k]).toFixed(1)+'kg':''));
+  });
+  return L.join('\n');
+}
+function showBackup(){
+  document.getElementById('backupSummary').textContent=readableText();
+  document.getElementById('backupJson').value=JSON.stringify(backupPayload(),null,2);
+  const p=document.getElementById('backupPanel');p.style.display='block';
+  if(p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function elText(id){const e=document.getElementById(id);return (e.value!==undefined&&e.value!=='')?e.value:(e.textContent||'');}
+function copyText(id,label){
+  const t=elText(id);if(!t){toast('没有可复制的内容');return;}
+  const done=()=>toast('已复制'+label+'，去粘贴保存');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(id,done));}
+  else fallbackCopy(id,done);
+}
+function fallbackCopy(id,done){
+  try{
+    const e=document.getElementById(id);
+    if(e.tagName==='TEXTAREA'){e.focus();e.select();}
+    else{const r=document.createRange();r.selectNodeContents(e);const sel=window.getSelection();if(sel){sel.removeAllRanges();sel.addRange(r);}}
+    if(document.execCommand&&document.execCommand('copy')){done();return;}
+  }catch(err){}
+  toast('自动复制不可用，请长按文字手动全选复制');
+}
+function mergeBackup(o){
+  const ci=(o&&o.checkin&&typeof o.checkin==='object')?o.checkin:null;
+  const w=(o&&o.weight&&typeof o.weight==='object')?o.weight:{};
+  if(!ci)throw new Error('bad format');
+  if(!confirm('导入 '+Object.keys(ci).length+' 天打卡、'+Object.keys(w).length+' 条体重。\n与现有记录合并（同一天以导入内容为准）？'))return false;
+  Object.keys(ci).forEach(k=>{data[k]=Object.assign({},data[k],ci[k]);});
+  Object.keys(w).forEach(k=>{weightData[k]=w[k];});
+  save();localStorage.setItem(WKEY,JSON.stringify(weightData));
+  renderAll();loadEditDay();toast('导入完成，记录已合并');return true;
+}
 function importData(){document.getElementById('importFile').click();}
 function handleImport(ev){
   const f=ev.target.files&&ev.target.files[0];if(!f)return;
   const rd=new FileReader();
   rd.onload=()=>{
-    try{
-      const o=JSON.parse(rd.result);
-      const ci=(o&&o.checkin&&typeof o.checkin==='object')?o.checkin:null;
-      const w=(o&&o.weight&&typeof o.weight==='object')?o.weight:{};
-      if(!ci)throw new Error('bad format');
-      if(!confirm('导入 '+Object.keys(ci).length+' 天打卡、'+Object.keys(w).length+' 条体重。\n与现有记录合并（同一天以导入文件为准）？')){ev.target.value='';return;}
-      Object.keys(ci).forEach(k=>{data[k]=Object.assign({},data[k],ci[k]);});
-      Object.keys(w).forEach(k=>{weightData[k]=w[k];});
-      save();localStorage.setItem(WKEY,JSON.stringify(weightData));
-      renderAll();loadEditDay();toast('导入完成，记录已合并');
-    }catch(e){toast('文件格式不对，请用本应用导出的 JSON');}
+    try{mergeBackup(JSON.parse(rd.result));}
+    catch(e){toast('文件格式不对，请用本应用导出的 JSON');}
     ev.target.value='';
   };
   rd.readAsText(f);
 }
-function exportData(){const out={app:'FatLoss OS',start:START,startWeight:START_WEIGHT,checkin:data,weight:weightData};
-  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='FatLoss_OS_'+todayStr()+'.json';a.click();URL.revokeObjectURL(a.href);}
+function importFromText(){
+  const t=document.getElementById('pasteJson').value.trim();
+  if(!t){toast('先把备份文本粘到框里');return;}
+  try{mergeBackup(JSON.parse(t));}
+  catch(e){toast('格式不对，请粘贴本应用生成的完整备份文本');}
+}
+function exportData(){
+  try{
+    const blob=new Blob([JSON.stringify(backupPayload(),null,2)],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='FatLoss_OS_'+todayStr()+'.json';
+    if(document.body.appendChild)document.body.appendChild(a);
+    a.click();if(a.remove)a.remove();
+    setTimeout(()=>{if(URL.revokeObjectURL)URL.revokeObjectURL(a.href);},2000);
+    toast('已生成文件；没反应的话点「查看 / 复制记录」');
+  }catch(e){showBackup();toast('下载被浏览器拦住了，已改成复制文本');}
+}
 function resetData(){if(confirm('确定清空所有打卡和体重记录？不可撤销。')){data={};weightData={};save();localStorage.setItem(WKEY,JSON.stringify(weightData));renderAll();toast('已清空');}}
 
 /* ========== 头部 ========== */
