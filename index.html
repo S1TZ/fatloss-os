@@ -255,9 +255,9 @@ body.simple .restchip,body.simple .restbtn{display:none}
       <div><b>哑铃</b>高脚杯深蹲（203）、地板卧推（1084）、侧平举（348）、站姿弯举（92）</div>
       <div><b>跑步机</b>快走、坡度走、匀速走</div>
       <div><b>史密斯架</b><span class="off">暂时不用：扛杆要肩外旋 + 胸椎伸展，你肩膀还没打开，先用哑铃版</span></div>
-      <div><b>高位下拉机</b><span class="off">中立握下拉（1510）留着，等举手过头不别扭了再加</span></div>
+      <div><b>高位下拉机</b>中立握下拉（1510）：Day C 主项，有座椅和固定垫，最适合找背发力</div>
     </div>
-    <div class="warn"><strong>没有平凳和卧推架，所以换掉 3 个动作：</strong>哑铃臀推 → 躺地抬髋（wger 292）、单臂划船扶凳 → 龙门架坐姿划船（wger 1117）、坐姿弯举 → 站姿哑铃弯举（wger 92）。现在整套计划在你这 5 样器械上都能做完，不用凑合、不用借凳子。<strong>提踵</strong>借史密斯架底座当台阶即可。</div>
+    <div class="warn"><strong>完整版和极简版现在都是全器械：</strong>没有平凳和卧推架，就不需要躺地抬髋、单臂划船扶凳、坐姿弯举这类动作——全部换成龙门架、高位下拉机、哑铃版本。<strong>没有任何徒手训练动作</strong>（死虫式、肩胛俯卧撑、平板、鸟狗都已移除）。提踵借史密斯架底座当台阶即可。<strong>史密斯架</strong>因扛杆需要肩外旋 + 胸椎伸展，活动度到位前不排入。</div>
     <p class="note">动作 ID 均为 wger 已审核条目。找不到发力感时，点「动作库」里每个动作卡片的「✅ 练到位的标志」，照着自查一遍再决定加不加重量。</p>
   </section>
   <section class="simple-only">
@@ -448,9 +448,6 @@ const EX={
   triPushdown:{cn:'绳索三头下压',en:'Tricep Rope Pushdowns (wger 1900)',sets:'3 × 12',day:'A',muscle:'肱三头肌 · 龙门架',img:null,video:null,
     steps:['面朝龙门架站立，双脚与肩同宽，身体略前倾，握绳索两端（掌心相对）。','大臂夹紧贴住肋骨两侧不动，只靠伸直手肘把绳索往下压。','压到手臂完全伸直时把绳两端稍稍向两侧分开，停 1 秒。','慢慢放回，全程大臂别离开体侧。'],
     err:'大臂前移借力、身体跟着往下压、耸肩。相比过头的杠铃臂屈伸，这个动作肩膀完全不用抬起来。'},
-  deadbug:{cn:'死虫式',en:'Deadbug (wger 178)',sets:'3 × 8 / 侧',day:'A',muscle:'腹横肌、核心稳定 · 徒手',img:null,video:null,
-    steps:['仰卧，屈髋屈膝各 90°，双手朝天花板伸直。','先把下背压平贴地，让腰和地面之间没有缝隙——这是全程最关键的一点。','呼气时慢慢把一条腿伸直、脚跟轻点地面，同时下背保持贴地。','吸气收回换腿。腰一离地就说明幅度太大，减小动作。'],
-    err:'腰拱起离地（会累到腰）、动作太快、憋气。比卷腹好：不抱头、不拽脖子、不伤腰。'},
   gobletSquat:{cn:'哑铃高脚杯深蹲',en:'Dumbbell Goblet Squat (wger 203)',sets:'3 × 10–12',day:'B',muscle:'股四头肌、臀大肌 · 哑铃',img:null,video:null,
     steps:['双手托住一只哑铃的上端，竖着抱在胸前、贴近身体。','双脚与肩同宽，膝盖微屈，目视前方或略上方。','臀部向后坐往下蹲，蹲到大腿接近平行地面，重心压在脚跟上。','背挺直、膝盖朝脚尖方向，脚踩地站起，顶端膝盖别锁死。'],
     err:'弯腰驼背、脚跟离地、膝盖内扣、含胸。哑铃抱在胸前能帮你把躯干撑直，是新手学深蹲最稳的入门动作。'},
@@ -466,30 +463,12 @@ const EX={
   neutralPulldown:{cn:'中立握高位下拉',en:'Neutral Grip Lat Pulldown (wger 1510)',sets:'3 × 10–12',day:'C',muscle:'背阔肌、肱二头肌 · 高位下拉机',img:null,video:null,
     steps:['装上中立握把手（掌心相对），坐下，大腿卡进固定垫。','身体微微后仰约 10°，挺胸、肩膀往下沉。','先沉肩再拉：手肘向下向后，把把手拉到上胸位置。','底端夹背 1 秒，慢慢放回，别让重量把手臂拽上去耸肩。'],
     err:'耸肩、身体大幅后仰甩重量、用手臂硬拽。掌心相对比宽握/窄握对肩更友好；举臂过头时不舒服就告诉我，我换成坐姿划船。'},
-  dbRowSingle:{cn:'单臂哑铃划船',en:'Bent Over Dumbbell Rows, Single Arm (wger 81)',sets:'3 × 10–12 / 侧',day:'C',muscle:'背阔肌、斜方肌 · 哑铃+平凳',img:null,video:null,
-    steps:['一手撑在平凳上，躯干接近水平、背挺直。','另一手握哑铃自然下垂，肩放松别耸。','把肘部往髋部方向拉，顶点夹紧肩胛停 1 秒。','缓慢放回，全程躯干角度别变、别跟着站起来。'],
-    err:'身体旋转借力、耸肩、拉不到髋部、每次都站起来。原计划的科洛克划船是"松技术+大重量"的进阶动作，已换成这个。'},
-  scapPushup:{cn:'肩胛俯卧撑',en:'Scapular Pushups (wger 2681)',sets:'2 × 10',day:'C',muscle:'肩胛稳定肌、前锯肌 · 徒手',img:null,video:null,
-    steps:['双手撑地进入直臂撑姿，手在肩正下方，手肘保持伸直不弯。','只动肩胛：让胸口微微下沉、两片肩胛往中间靠拢。','再用力把地面推开，让肩胛向两侧分开、上背微微拱起。','幅度不用大，慢而可控，做 10 次。'],
-    err:'弯手肘变成普通俯卧撑、耸肩、幅度过大。专门练"肩胛会动"，是改善肩膀打不开的关键。'},
-  curl:{cn:'坐姿哑铃弯举',en:'Seated Dumbbell Curls (wger 1289)',sets:'3 × 12',day:'C',muscle:'肱二头肌 · 哑铃',img:null,video:null,
-    steps:['坐稳后背贴紧，双手握哑铃垂在体侧。','大臂夹紧不动，弯肘把哑铃举到肩高。','举起时顺带转手腕（掌心朝上）顶峰收缩更强。','慢慢放回，身体别晃。'],
-    err:'大臂前伸借力、靠腰甩、下放太快。肘往前跑力量就到肩膀了。'},
-  plank:{cn:'平板支撑',en:'Plank (wger 458)',sets:'3 × 20–30 秒',day:'C',muscle:'核心、腹横肌 · 徒手',img:null,video:null,
-    steps:['俯卧，前臂撑地，肘在肩正下方，脚尖踩地。','收紧腹部和臀部，让身体从脚到头成一条直线。','正常呼吸别憋气，保持 20–30 秒。','腰一塌就立刻停，宁可时间短也别塌腰。'],
-    err:'塌腰、撅臀、憋气、硬撑到变形。比动态侧平板更适合新手打基础。'},
   halfPulldown:{cn:'单臂半跪下拉',en:'1-Arm Half-Kneeling Lat Pulldown (wger 1470)',sets:'3 × 10 / 侧',day:'D',muscle:'背阔肌 · 龙门架',img:null,video:null,
     steps:['高位滑轮装 D 形单把手，单膝跪地、另一腿在前蹲稳。','单手握把手，先沉肩，再用手肘把把手往肩侧拉。','躯干别旋转借力，慢慢放回。','手臂举过头时肩膀紧就换成绳索面拉，别硬拉。'],
     err:'身体转圈借力、耸肩、手臂硬拽。单手动作幅度比双手小，对肩更宽松。'},
-  hipThrust:{cn:'哑铃臀推',en:'Dumbbell Hip Thrust (wger 1642)',sets:'3 × 12',day:'D',muscle:'臀大肌、腘绳肌 · 哑铃+平凳',img:null,video:null,
-    steps:['坐地上，上背（肩胛下缘）靠住平凳边缘，屈膝脚掌踩地。','把一只哑铃横放在髋部（垫条毛巾更舒服）。','收紧腹部和臀部，把髋向上顶到躯干与大腿成一条直线。','顶点夹臀停 1 秒，缓慢落下，别用腰顶。'],
-    err:'腰过度反弓、上背靠的位置太高/太低、用腰发力。比相扑硬拉更容易找到臀部发力感。'},
   lateralRaise:{cn:'哑铃侧平举',en:'Lateral Raises (wger 348)',sets:'3 × 12',day:'D',muscle:'三角肌中束 · 哑铃',img:null,video:null,
     steps:['站立，双手各握轻哑铃垂在体侧，身体略前倾、膝微屈。','手肘保持微弯、角度不变，把哑铃沿身体两侧举到肩高。','顶点停一下，缓慢放回，别甩。','全程肩膀放松下沉，别耸肩。'],
     err:'耸肩、重量太大靠甩、手肘角度乱变、举过肩。轻重量就够。'},
-  birdDog:{cn:'鸟狗式',en:'Bird Dog (wger 1572)',sets:'3 × 8 / 侧',day:'D',muscle:'核心稳定、臀大肌 · 徒手',img:null,video:null,
-    steps:['四点跪姿，手在肩下、膝在髋下，脊柱保持中立。','同时伸出对侧手脚（右手+左腿），抬到与躯干齐平。','髋部保持水平别歪，停 1 秒，缓慢收回换边。','全程腰别塌、身体别左右晃。'],
-    err:'腰部下塌、骨盆旋转、抬太高追求幅度。原计划的杠铃腹肌滚轮对新手腰部风险太高，已换成这个。'},
   treadmill:{cn:'跑步机快走',en:'Treadmill Walking',sets:'8–12 分钟',day:'A',muscle:'心肺、热量消耗 · 跑步机',img:null,video:null,
     steps:['坡度 3–5、速度 5–6 km/h 快走。','抬头挺胸自然摆臂，微微出汗。','强度：能说话但不能唱歌。'],
     err:'抓扶手（姿势变形）、速度过快。膝盖不适就降速或全程快走。'},
@@ -505,18 +484,15 @@ const EX={
   standingCurl:{cn:'站姿哑铃弯举',en:'Biceps Curls With Dumbbell (wger 92)',sets:'3 × 12',day:'C',muscle:'肱二头肌 · 哑铃',img:null,video:null,
     steps:['站直、膝微屈，双手握哑铃垂在体侧，掌心朝内。','大臂夹紧不动，弯肘把哑铃举到肩前，同时把手腕转到掌心朝上。','顶峰停一下，慢慢放回，身体别晃。'],
     err:'大臂前甩、靠腰甩、下放太快。原坐姿弯举需要凳子，你这里没有，改成站姿版。'},
-  hipRaiseLying:{cn:'躺地抬髋（臀桥）',en:'Hip Raise, Lying (wger 292)',sets:'3 × 12',day:'D',muscle:'臀大肌、腘绳肌 · 徒手',img:null,video:null,
-    steps:['仰卧屈膝、脚掌踩地，双脚与髋同宽。','收紧腹部和臀部，把髋抬到膝—髋—肩成一条直线。','顶点停 1 秒，缓慢落下，别用腰顶。'],
-    err:'腰过度反弓、用腰发力、抬太高。原哑铃臀推需要平凳靠住上背，你这里没有凳，改成躺地版。'},
   dbRowTwo:{cn:'哑铃俯身双手划船（备选）',en:'Bent Over Dumbbell Rows (Two Arms) (wger 2669)',sets:'3 × 12',day:'C',muscle:'背阔肌、斜方肌 · 哑铃',img:null,video:null,
     steps:['双手各握哑铃，屈髋把臀部往后推，躯干前倾约 45–60°，背挺直、膝微屈。','手臂自然垂在肩下，用肘沿身体两侧往后拉到骨盆附近。','夹紧肩胛停 1 秒，慢慢放回。'],
     err:'弓背、用腰起身借力、脖子抬太高。腰不舒服就别做这个，改回龙门架划船。'}
 };
 const DAYS_FULL={
-  1:{n:'Day A',t:'上肢推 + 肩胛',eq:'哑铃 · 龙门架 · 跑步机',list:['floorPress','facepull','triPushdown','deadbug','treadmill']},
-  2:{n:'Day B',t:'下肢（不扛杆）',eq:'哑铃 · 平凳 · 跑步机',list:['gobletSquat','reverseLunge','gluteBridge','calfRaise','inclineWalk']},
-  4:{n:'Day C',t:'上肢拉 + 核心',eq:'高位下拉机 · 哑铃 · 平凳',list:['neutralPulldown','cableRow','scapPushup','standingCurl','plank']},
-  5:{n:'Day D',t:'全身 + 有氧',eq:'龙门架 · 哑铃 · 平凳 · 跑步机',list:['halfPulldown','hipRaiseLying','lateralRaise','birdDog','steadyWalk']}
+  1:{n:'Day A',t:'上肢推 + 肩胛',eq:'哑铃 · 龙门架 · 跑步机',list:['floorPress','facepull','triPushdown','standingCurl','treadmill']},
+  2:{n:'Day B',t:'下肢（不扛杆）',eq:'哑铃 · 跑步机',list:['gobletSquat','reverseLunge','calfRaise','inclineWalk']},
+  4:{n:'Day C',t:'上肢拉',eq:'高位下拉机 · 龙门架 · 哑铃',list:['neutralPulldown','cableRow','dbRowTwo','standingCurl']},
+  5:{n:'Day D',t:'全身 + 有氧',eq:'龙门架 · 哑铃 · 跑步机',list:['halfPulldown','facepull','gluteBridge','lateralRaise','steadyWalk']}
 };
 /* 练到位的自我检查：新手找不到发力感时看这一条 */
 const CUES={
@@ -527,10 +503,7 @@ const CUES={
   facepull:'练到位：顶点肩胛往中间夹紧、后肩发热，不是脖子酸。',
   triPushdown:'练到位：大臂贴住肋骨不动，只有手肘在伸直，三头后侧发酸。',
   standingCurl:'练到位：大臂完全不动，只有小臂在转，二头鼓起来发酸。',
-  hipRaiseLying:'练到位：顶点臀部收紧、腰不酸。腰酸＝顶太高，抬到躯干与大腿平就停。',
   neutralPulldown:'练到位：先沉肩再拉，腋下到后背有被拉开的感觉，不是脖子紧。',
-  deadbug:'练到位：全程下背贴地不拱起，腹部发抖就对了。',
-  plank:'练到位：腹部收紧、腰不塌，宁可只撑 20 秒也别塌腰硬撑。',
   reverseLunge:'练到位：前脚脚跟发力站回，前腿大腿和臀发酸，膝盖不内扣。',
   gluteBridge:'练到位：臀部发力把髋顶起，腰别反弓。',
   calfRaise:'练到位：脚跟沉到最低再踮到最高，小腿发胀，不是靠身体上下晃。'
@@ -573,9 +546,9 @@ const WARMUP=[
 const REST={
   floorPress:90,facepull:60,triPushdown:60,deadbug:45,treadmill:0,
   gobletSquat:120,reverseLunge:90,gluteBridge:60,calfRaise:45,inclineWalk:0,
-  neutralPulldown:90,dbRowSingle:90,scapPushup:45,curl:60,plank:45,
-  halfPulldown:75,hipThrust:90,lateralRaise:60,birdDog:45,steadyWalk:0,
-  cableRow:90,standingCurl:60,hipRaiseLying:60,dbRowTwo:90
+  neutralPulldown:90,dbRowTwo:90,
+  halfPulldown:75,gluteBridge:60,lateralRaise:60,steadyWalk:0,
+  cableRow:90,standingCurl:60
 };
 function restOf(id){return REST[id]===undefined?60:REST[id];}
 function restLabel(id){const r=restOf(id);return r===0?'连续':r+' 秒';}
