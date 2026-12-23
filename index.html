@@ -157,6 +157,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 14px 0}
 .restbtn:hover{background:var(--accent-soft)}
 .restbtn.zero{color:var(--muted);border-color:var(--line)}
 .restchip{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.loadchip{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.loadinline{font-size:11px;color:#92400e;font-weight:700;margin-top:3px}
+.loadcell{font-size:11px;font-weight:700;color:#92400e}
 #editDate{width:165px}
 /* 极简模式：一键隐藏复杂章节，只留三件套 */
 body.simple .complex{display:none}
@@ -249,6 +252,29 @@ body.simple .restchip,body.simple .restbtn{display:none}
     <div class="warn"><strong>重量怎么选：</strong>每组最后 2 次明显吃力但动作不变形。首次用空杆/轻重量跑通动作，第二周再加。疼痛立刻停，换动作或就医。</div>
   </section>
   <section>
+    <h2>我的重量表 · 按你现在 71 kg 配的</h2>
+    <div class="tip"><strong>表里的数字是起点，不是标准答案。</strong>你报过的数据：<strong>站姿哑铃弯举 5 kg/只</strong>（试过 7.5 kg 太重、动作变形）、<strong>中立握高位下拉 35 kg</strong>、其他 20–35 kg。所以下拉给你加了 10 kg 的目标，弯举维持 5 kg 先加次数——其余按身体感受微调，差 5 kg 都正常。</div>
+    <table><thead><tr><th style="width:24%">动作</th><th style="width:16%">器械</th><th style="width:30%">现在该用</th><th>怎么判断对不对</th></tr></thead><tbody>
+      <tr><td>中立握下拉</td><td>高位下拉机</td><td class="loadcell">35 kg → 试 45 kg</td><td>最后 2 次吃力、不耸肩；轻松做满 12 次再加 5 kg</td></tr>
+      <tr><td>坐姿划船</td><td>龙门架低位</td><td class="loadcell">35–40 kg → 45–50 kg</td><td>先沉肩再拉，肩胛能夹住；只有手臂酸＝太轻或用手拽</td></tr>
+      <tr><td>绳索面拉</td><td>龙门架胸高</td><td class="loadcell">15–22 kg（先 20 kg）</td><td>后肩发热、不耸肩；耸肩就减 5 kg</td></tr>
+      <tr><td>三头下压</td><td>龙门架</td><td class="loadcell">15–20 kg（先 20 kg）</td><td>大臂贴肋骨不动，只有手肘伸直</td></tr>
+      <tr><td>站姿伐木式</td><td>龙门架</td><td class="loadcell">15–22 kg</td><td>髋朝前不动，腰侧腹斜肌收紧</td></tr>
+      <tr><td>半跪下拉</td><td>龙门架高位</td><td class="loadcell">单臂 20–28 kg</td><td>先沉肩，躯干不转圈借力</td></tr>
+      <tr><td>高脚杯深蹲</td><td>哑铃（单只）</td><td class="loadcell">12–16 kg（先 12 kg）</td><td>大腿和臀发酸、腰不酸；腰酸＝前倾太多，减重量</td></tr>
+      <tr><td>地板卧推</td><td>哑铃（每只）</td><td class="loadcell">12–16 kg（先 12 kg）</td><td>胸口发紧、肩前不顶；肩前酸＝肘外展太多</td></tr>
+      <tr><td>后撤步箭步蹲</td><td>哑铃（每只）</td><td class="loadcell">徒手或 5–8 kg</td><td>先徒手把平衡和膝盖方向做对，再加重量</td></tr>
+      <tr><td>俯身双手划船</td><td>哑铃（每只）</td><td class="loadcell">8–12 kg</td><td>背挺直、肘沿体侧后拉；腰不适就跳过换龙门架</td></tr>
+      <tr><td>站姿弯举</td><td>哑铃（每只）</td><td class="loadcell">5 kg 保持，先做 3×15</td><td>7.5 kg 一次跳 50% 太猛，先加次数 + 下放 3 秒；以后换 6 kg 过渡</td></tr>
+      <tr><td>侧平举</td><td>哑铃（每只）</td><td class="loadcell">2–4 kg</td><td>轻就够，耸肩或靠甩＝太重</td></tr>
+      <tr><td>站姿提踵</td><td>哑铃（每只）</td><td class="loadcell">10–14 kg</td><td>脚跟沉到最低再踮最高，别靠身体晃</td></tr>
+      <tr><td>哑铃侧屈</td><td>哑铃（单只）</td><td class="loadcell">5–8 kg</td><td>慢速侧弯，对侧腰腹被拉长</td></tr>
+      <tr><td>臀桥</td><td>徒手 / 哑铃</td><td class="loadcell">徒手，或 8–12 kg 放髋部</td><td>臀发力顶起、腰不反弓</td></tr>
+    </tbody></table>
+    <div class="warn"><strong>加重规则（一条就够）：</strong>某个重量能<strong>轻松做满次数上限、连续两次训练都这样</strong>，才加重。幅度：哑铃单只上肢 +2 kg、下肢 +3–4 kg；龙门架 / 高位下拉 +5 kg；侧平举 +1–2 kg。<strong>一次只加一个动作</strong>，别整套一起加，不然分不清哪个在进步。加完次数掉回 10 次左右正常，做回 12 次再加。<br><strong>找不到"练到位"的感觉？</strong>把下放速度放慢到 3 秒（深蹲蹲下、卧推下放、弯举放下），同样重量刺激明显不同，比急着加重更安全。练完把重量和次数报给我，我帮你逐个定死。</div>
+    <p class="note">跑步机三项不需要重量：快走坡度 2–4 / 速度 5–6 km/h，坡度走坡度 4–6，热身慢走 4.5–5 km/h。你的实际重量会随进步变化，报给我我随时改这张表。</p>
+  </section>
+  <section>
     <h2>我的器械 · 计划按这 5 样配置</h2>
     <div class="gear">
       <div><b>龙门架</b>坐姿划船（1117）、面拉（222）、三头下压（1900）、半跪下拉（1470）</div>
@@ -265,14 +291,14 @@ body.simple .restchip,body.simple .restbtn{display:none}
     <h2>极简模式 · 6 步器械循环，含腹肌，全程站姿不跪地</h2>
     <div class="tip"><strong>一周 4 练（周一 / 二 / 四 / 五），每次同一套：按下面顺序一个器械接一个器械做完就走，约 25–30 分钟。第 5 步是站姿腹肌训练，全程不用跪地。</strong>没有绕环、没有跪地、没有平板支撑——训练动作全在你有的器械上。组间不用记秒数，能完整说一句话就下一组。</div>
     <table><thead><tr><th style="width:8%">#</th><th style="width:20%">器械 · 动作</th><th style="width:11%">组×次</th><th>怎么做</th><th style="width:23%">怎么算练到位</th></tr></thead><tbody>
-      <tr><td>1</td><td>高位下拉机<br>中立握下拉<span class="exsmall">Neutral Grip Lat Pulldown · wger 1510</span></td><td>3 × 10</td><td>坐进固定垫、大腿卡住，掌心相对握把。<strong>先沉肩</strong>，用肘把把手拉到上胸，夹背 1 秒再慢慢放回。第一组用最轻重量，当热身。</td><td>腋下到后背发酸，不是脖子紧。耸肩＝重量太大或没先沉肩。</td></tr>
-      <tr><td>2</td><td>龙门架<br>坐姿划船<span class="exsmall">Seated Cable Row · wger 1117</span></td><td>3 × 12</td><td>滑轮调最低、装直杆或 V 把，坐地上、脚蹬住底座，腰背挺直。先沉肩，用肘把把手拉到肚脐，夹肩胛 1 秒再慢慢放回。</td><td>第二天背中间微酸。只有手臂酸＝在用手拽，先沉肩再拉。</td></tr>
-      <tr><td>3</td><td>哑铃<br>高脚杯深蹲<span class="exsmall">Dumbbell Goblet Squat · wger 203</span></td><td>3 × 10</td><td>双手托一只哑铃竖着抱在胸前，脚与肩同宽。臀往后坐，蹲到大腿接近平行，背挺直、膝盖朝脚尖，踩地站起。</td><td>大腿前侧和臀部发酸、腰不酸。腰酸＝前倾太多，哑铃抱更贴胸口。</td></tr>
-      <tr><td>4</td><td>哑铃<br>地板卧推<span class="exsmall">Dumbbell Floor Press · wger 1084</span></td><td>3 × 10</td><td>躺地上屈膝踩地，哑铃举在胸口上方，下放到上臂轻贴地面再推回，肘离身体约 45°。</td><td>胸口发紧、肩前侧不顶。肩前面酸＝手肘外展太多。</td></tr>
-      <tr><td>5</td><td>龙门架<br>站姿伐木式<span class="exsmall">Cable Woodchoppers · wger 145</span></td><td>3 × 12 / 侧</td><td>滑轮调到略低于胸高，侧身站、双脚站稳，髋部朝前不动。双手握把手伸直，从身体一侧斜向下拉过身体到另一侧，像挥斧劈柴，末端停 1 秒再慢慢放回。</td><td>髋全程朝前不动、腰侧腹斜肌收紧。腰跟着转就没练到。</td></tr>
-      <tr><td>6</td><td>跑步机<br>快走<span class="exsmall">Treadmill Walking</span></td><td>5–10 分钟</td><td>坡度 2–4、速度 5–6 km/h，抬头挺胸自然摆臂，别抓扶手。</td><td>微微出汗、能说话不能唱歌。抓扶手会偷掉一半强度。</td></tr>
+      <tr><td>1</td><td>高位下拉机<br>中立握下拉<span class="exsmall">Neutral Grip Lat Pulldown · wger 1510</span></td><td>3 × 10<div class="loadinline">现在 35 kg → 下次试 45 kg</div></td><td>坐进固定垫、大腿卡住，掌心相对握把。<strong>先沉肩</strong>，用肘把把手拉到上胸，夹背 1 秒再慢慢放回。第一组用最轻重量，当热身。</td><td>腋下到后背发酸，不是脖子紧。耸肩＝重量太大或没先沉肩。</td></tr>
+      <tr><td>2</td><td>龙门架<br>坐姿划船<span class="exsmall">Seated Cable Row · wger 1117</span></td><td>3 × 12<div class="loadinline">35–40 kg 起 → 目标 45–50 kg</div></td><td>滑轮调最低、装直杆或 V 把，坐地上、脚蹬住底座，腰背挺直。先沉肩，用肘把把手拉到肚脐，夹肩胛 1 秒再慢慢放回。</td><td>第二天背中间微酸。只有手臂酸＝在用手拽，先沉肩再拉。</td></tr>
+      <tr><td>3</td><td>哑铃<br>高脚杯深蹲<span class="exsmall">Dumbbell Goblet Squat · wger 203</span></td><td>3 × 10<div class="loadinline">单只 12–16 kg（先 12 kg）</div></td><td>双手托一只哑铃竖着抱在胸前，脚与肩同宽。臀往后坐，蹲到大腿接近平行，背挺直、膝盖朝脚尖，踩地站起。</td><td>大腿前侧和臀部发酸、腰不酸。腰酸＝前倾太多，哑铃抱更贴胸口。</td></tr>
+      <tr><td>4</td><td>哑铃<br>地板卧推<span class="exsmall">Dumbbell Floor Press · wger 1084</span></td><td>3 × 10<div class="loadinline">每只 12–16 kg（先 12 kg）</div></td><td>躺地上屈膝踩地，哑铃举在胸口上方，下放到上臂轻贴地面再推回，肘离身体约 45°。</td><td>胸口发紧、肩前侧不顶。肩前面酸＝手肘外展太多。</td></tr>
+      <tr><td>5</td><td>龙门架<br>站姿伐木式<span class="exsmall">Cable Woodchoppers · wger 145</span></td><td>3 × 12 / 侧<div class="loadinline">15–22 kg</div></td><td>滑轮调到略低于胸高，侧身站、双脚站稳，髋部朝前不动。双手握把手伸直，从身体一侧斜向下拉过身体到另一侧，像挥斧劈柴，末端停 1 秒再慢慢放回。</td><td>髋全程朝前不动、腰侧腹斜肌收紧。腰跟着转就没练到。</td></tr>
+      <tr><td>6</td><td>跑步机<br>快走<span class="exsmall">Treadmill Walking</span></td><td>5–10 分钟<div class="loadinline">坡度 2–4 · 速度 5–6 km/h</div></td><td>坡度 2–4、速度 5–6 km/h，抬头挺胸自然摆臂，别抓扶手。</td><td>微微出汗、能说话不能唱歌。抓扶手会偷掉一半强度。</td></tr>
     </tbody></table>
-    <div class="warn"><strong>为什么是这 5 个：</strong>全部用你有的器械，固定轨迹或躺地姿势，不用扛杆、不用举过头找平衡、不用凳子。<strong>高位下拉机加回来了</strong>——它有座椅和大腿固定垫，是最容易找到背部发力的器械，之前因为"举过头"把它排除是我过度保守，你 12/10 已经做过这个动作，没问题。</div>
+    <div class="warn"><strong>为什么是这 6 个：</strong>全部用你有的器械，固定轨迹或躺地姿势，不用扛杆、不用举过头找平衡、不用凳子。<strong>高位下拉机加回来了</strong>——它有座椅和大腿固定垫，是最容易找到背部发力的器械，之前因为"举过头"把它排除是我过度保守，你 12/10 已经做过这个动作，没问题。</div>
     <div class="tip"><strong>关于腹肌：</strong>腹肌是「减出来」的，你三周从 74 减到 70.5 kg 就是在让它露出来。你要站着练、不跪地，所以腹肌动作全部用站姿：极简版做<strong>伐木式</strong>，完整版按训练日轮换<strong>伐木式 / 哑铃侧屈</strong>。<strong>说明白一点：</strong>站姿器械动作练的是腰侧腹斜肌，不是腹肌正中间的腹直肌——腹直肌的器械卷腹要么跪地要么躺下，你没有腹肌机。但腹直肌靠减脂露出来，腹斜肌练了腰更紧，结果一样。<strong>练完不酸很正常</strong>，力量在涨、体重在降才是标准。想练腹肌正中间（腹直肌）？看下面「回家练 · 腹直肌」——徒手动作，回家做，不占健身房时间。</div>
     <h3>热身 · 全在器械上，2–3 分钟</h3>
     <ul class="rules">
@@ -301,7 +327,7 @@ body.simple .restchip,body.simple .restbtn{display:none}
   </section>
   <section class="complex">
     <h2>练前热身 · 3 分钟（每次必做）</h2>
-    <div class="tip"><strong>就 3 步：慢走 2 分钟 → 肩绕环 30 秒 → 最轻重量预热 1 组。</strong>练前不要做长时间静态拉伸（压腿、拉肩停 30 秒那种）——冷肌肉上静态拉伸对防伤没帮助，放到练后。热身是让关节"活动开"，不是把肌肉拉长。</div>
+    <div class="tip"><strong>就 2 步：跑步机慢走 2 分钟 → 第一个器械用最轻重量预热 1 组。</strong>练前不要做长时间静态拉伸（压腿、拉肩停 30 秒那种）——冷肌肉上静态拉伸对防伤没帮助，放到练后。热身是让关节"活动开"，不是把肌肉拉长。</div>
     <div id="warmupList"></div>
     <div class="warn"><strong>想多花 2 分钟再加（不要求）：</strong>猫牛式 8–10 次（wger 1938）、四点跪姿胸椎旋转每侧 8 次（wger 1028/1029）、髋绕环每侧 8 圈（wger 1862）、踝关节前移每侧 8 次（wger 1804）。肩或背还酸时先做前两个。<br><strong>什么时候停：</strong>出现关节刺痛、肩里卡住的感觉就跳过那个动作，别硬转。热身完应该身体轻、幅度变大，而不是累。</div>
   </section>
@@ -453,34 +479,34 @@ body.simple .restchip,body.simple .restbtn{display:none}
 /* ========== 动作库（数据中枢：计划页和动作库页共用） ==========
    2026-12-02 全面改为新手友好版：不扛杆、不过头、不需要可调上斜凳 */
 const EX={
-  floorPress:{cn:'地板哑铃卧推',en:'Dumbbell Floor Press (wger 1084)',sets:'3 × 10–12',day:'A',muscle:'胸大肌、肱三头肌 · 哑铃+垫子',img:null,video:null,
+  floorPress:{cn:'地板哑铃卧推',en:'Dumbbell Floor Press (wger 1084)',sets:'3 × 10–12',load:'每只 12–16 kg（先 12 kg 试，肘离身体约 45°）',day:'A',muscle:'胸大肌、肱三头肌 · 哑铃+垫子',img:null,video:null,
     steps:['仰卧在垫子上，屈膝脚掌踩地，双手各握一只哑铃举在胸口正上方。','缓慢下放，直到上臂（肘部）轻轻贴到地面就停，别硬往下压。','停一下，胸发力把哑铃推回起始位，顶端手肘别完全锁死。','全程肩膀放松下沉，腰别拱起来。'],
     err:'手肘外展成 90°、腰部反弓、用惯性弹起。地板会挡住肩关节过度后伸，是肩膀打不开时最安全的推胸动作。'},
-  facepull:{cn:'绳索面拉',en:'Facepull (wger 222)',sets:'3 × 12–15',day:'A',muscle:'后三角、斜方肌中下部 · 龙门架',img:null,video:null,
+  facepull:{cn:'绳索面拉',en:'Facepull (wger 222)',sets:'3 × 12–15',load:'15–22 kg（先 20 kg，肩胛夹得住、不耸肩）',day:'A',muscle:'后三角、斜方肌中下部 · 龙门架',img:null,video:null,
     steps:['龙门架滑轮调到胸高，挂上绳索，双手握住绳两端。','后退一步让手臂伸直，一脚前一脚后站稳，膝盖微屈。','先夹紧肩胛，再把绳索中点往脸部方向拉，手肘抬高并向两侧打开。','顶点停 1 秒（像用肩胛夹住一根手指），慢慢放回，全程别耸肩。'],
     err:'耸肩、用手臂硬拽、身体后仰借力、重量太大导致动作变形。这个动作练的就是"肩胛往后收"，直接针对你肩膀打不开的问题。'},
-  triPushdown:{cn:'绳索三头下压',en:'Tricep Rope Pushdowns (wger 1900)',sets:'3 × 12',day:'A',muscle:'肱三头肌 · 龙门架',img:null,video:null,
+  triPushdown:{cn:'绳索三头下压',en:'Tricep Rope Pushdowns (wger 1900)',sets:'3 × 12',load:'15–20 kg（先 20 kg，大臂贴身不动）',day:'A',muscle:'肱三头肌 · 龙门架',img:null,video:null,
     steps:['面朝龙门架站立，双脚与肩同宽，身体略前倾，握绳索两端（掌心相对）。','大臂夹紧贴住肋骨两侧不动，只靠伸直手肘把绳索往下压。','压到手臂完全伸直时把绳两端稍稍向两侧分开，停 1 秒。','慢慢放回，全程大臂别离开体侧。'],
     err:'大臂前移借力、身体跟着往下压、耸肩。相比过头的杠铃臂屈伸，这个动作肩膀完全不用抬起来。'},
-  gobletSquat:{cn:'哑铃高脚杯深蹲',en:'Dumbbell Goblet Squat (wger 203)',sets:'3 × 10–12',day:'B',muscle:'股四头肌、臀大肌 · 哑铃',img:null,video:null,
+  gobletSquat:{cn:'哑铃高脚杯深蹲',en:'Dumbbell Goblet Squat (wger 203)',sets:'3 × 10–12',load:'单只 12–16 kg（先 12 kg，抱贴胸口、腰不酸）',day:'B',muscle:'股四头肌、臀大肌 · 哑铃',img:null,video:null,
     steps:['双手托住一只哑铃的上端，竖着抱在胸前、贴近身体。','双脚与肩同宽，膝盖微屈，目视前方或略上方。','臀部向后坐往下蹲，蹲到大腿接近平行地面，重心压在脚跟上。','背挺直、膝盖朝脚尖方向，脚踩地站起，顶端膝盖别锁死。'],
     err:'弯腰驼背、脚跟离地、膝盖内扣、含胸。哑铃抱在胸前能帮你把躯干撑直，是新手学深蹲最稳的入门动作。'},
-  reverseLunge:{cn:'后撤步箭步蹲',en:'Reverse lunges (wger 999)',sets:'3 × 10 / 侧',day:'B',muscle:'股四头肌、臀大肌 · 徒手/哑铃',img:null,video:null,
+  reverseLunge:{cn:'后撤步箭步蹲',en:'Reverse lunges (wger 999)',sets:'3 × 10 / 侧',load:'徒手或每只 5–8 kg（先徒手找平衡）',day:'B',muscle:'股四头肌、臀大肌 · 徒手/哑铃',img:null,video:null,
     steps:['站直，双脚与髋同宽，双手垂在体侧或各握一只轻哑铃。','向后撤一步（不是向前迈），前脚保持不动、全脚掌踩实。','双膝弯曲下沉，后膝接近地面但不砸地，前膝约 90°。','靠前脚脚跟发力站回，换另一条腿。'],
     err:'身体前倾、后膝砸地、步子太小、膝盖内扣。后撤步比前跨步更好平衡，膝盖压力也更小。'},
-  gluteBridge:{cn:'臀桥',en:'Glute Bridge (wger 265)',sets:'3 × 15',day:'B',muscle:'臀大肌、腘绳肌 · 徒手/哑铃',img:null,video:null,
+  gluteBridge:{cn:'臀桥',en:'Glute Bridge (wger 265)',sets:'3 × 15',load:'徒手，或单只 8–12 kg 横放髋部',day:'D',muscle:'臀大肌、腘绳肌 · 徒手/哑铃',img:null,video:null,
     steps:['仰卧屈膝，脚掌踩地、与髋同宽，手臂放身体两侧。','收紧腹部和臀部把髋抬起，直到膝—髋—肩成一条直线。','顶点夹臀停 1 秒，别用腰往上顶。','缓慢落下重复。想加难度就把一只哑铃横放在髋部。'],
     err:'腰过度反弓、用腰顶而不是臀发力、脚离身体太远。练的是"臀部发力"，正好给以后的硬拉打基础。'},
-  calfRaise:{cn:'站姿哑铃提踵',en:'Standing Calf Raise · 基于 wger 1466',sets:'3 × 15',day:'B',muscle:'小腿三头肌 · 哑铃+台阶',img:null,video:null,
+  calfRaise:{cn:'站姿哑铃提踵',en:'Standing Calf Raise · 基于 wger 1466',sets:'3 × 15',load:'每只 10–14 kg',day:'B',muscle:'小腿三头肌 · 哑铃+台阶',img:null,video:null,
     steps:['双手持哑铃垂在体侧，前脚掌踩台阶边缘、脚跟悬空，扶墙保持平衡。','脚跟尽量往下沉，感到小腿被拉长。','踮到最高点停 1 秒，收紧小腿，再慢慢放回。','全程肩膀放松，不用扛任何肩垫。'],
     err:'幅度太小、靠身体上下晃借力、速度太快。动作库原条目是哈克机版本，此处为站姿哑铃通用变式。'},
-  neutralPulldown:{cn:'中立握高位下拉',en:'Neutral Grip Lat Pulldown (wger 1510)',sets:'3 × 10–12',day:'C',muscle:'背阔肌、肱二头肌 · 高位下拉机',img:null,video:null,
+  neutralPulldown:{cn:'中立握高位下拉',en:'Neutral Grip Lat Pulldown (wger 1510)',sets:'3 × 10–12',load:'现在 35 kg → 下次试 45 kg（背大肌群，可加）',day:'C',muscle:'背阔肌、肱二头肌 · 高位下拉机',img:null,video:null,
     steps:['装上中立握把手（掌心相对），坐下，大腿卡进固定垫。','身体微微后仰约 10°，挺胸、肩膀往下沉。','先沉肩再拉：手肘向下向后，把把手拉到上胸位置。','底端夹背 1 秒，慢慢放回，别让重量把手臂拽上去耸肩。'],
     err:'耸肩、身体大幅后仰甩重量、用手臂硬拽。掌心相对比宽握/窄握对肩更友好；举臂过头时不舒服就告诉我，我换成坐姿划船。'},
-  halfPulldown:{cn:'单臂半跪下拉',en:'1-Arm Half-Kneeling Lat Pulldown (wger 1470)',sets:'3 × 10 / 侧',day:'D',muscle:'背阔肌 · 龙门架',img:null,video:null,
+  halfPulldown:{cn:'单臂半跪下拉',en:'1-Arm Half-Kneeling Lat Pulldown (wger 1470)',sets:'3 × 10 / 侧',load:'单臂 20–28 kg',day:'D',muscle:'背阔肌 · 龙门架',img:null,video:null,
     steps:['高位滑轮装 D 形单把手，单膝跪地、另一腿在前蹲稳。','单手握把手，先沉肩，再用手肘把把手往肩侧拉。','躯干别旋转借力，慢慢放回。','手臂举过头时肩膀紧就换成绳索面拉，别硬拉。'],
     err:'身体转圈借力、耸肩、手臂硬拽。单手动作幅度比双手小，对肩更宽松。'},
-  lateralRaise:{cn:'哑铃侧平举',en:'Lateral Raises (wger 348)',sets:'3 × 12',day:'D',muscle:'三角肌中束 · 哑铃',img:null,video:null,
+  lateralRaise:{cn:'哑铃侧平举',en:'Lateral Raises (wger 348)',sets:'3 × 12',load:'每只 2–4 kg（小肌群，轻就够，别甩）',day:'D',muscle:'三角肌中束 · 哑铃',img:null,video:null,
     steps:['站立，双手各握轻哑铃垂在体侧，身体略前倾、膝微屈。','手肘保持微弯、角度不变，把哑铃沿身体两侧举到肩高。','顶点停一下，缓慢放回，别甩。','全程肩膀放松下沉，别耸肩。'],
     err:'耸肩、重量太大靠甩、手肘角度乱变、举过肩。轻重量就够。'},
   treadmill:{cn:'跑步机快走',en:'Treadmill Walking',sets:'8–12 分钟',day:'A',muscle:'心肺、热量消耗 · 跑步机',img:null,video:null,
@@ -492,19 +518,19 @@ const EX={
   steadyWalk:{cn:'跑步机匀速快走',en:'Treadmill Steady Walking',sets:'10–12 分钟',day:'D',muscle:'心肺、热量消耗 · 跑步机',img:null,video:null,
     steps:['速度 5–6 km/h、坡度 2–4，匀速走 10–12 分钟。','抬头挺胸自然摆臂，能说话但不能唱歌的强度。','走满 2 周、状态稳定后，再考虑换成间歇跑。'],
     err:'一上来就做间歇跑、抓扶手、结束立刻坐下。新手前两周先匀速，别急着上强度。'},
-  cableRow:{cn:'龙门架坐姿划船（无凳坐地版）',en:'Seated Cable Row (wger 1117)',sets:'3 × 12',day:'C',muscle:'背阔肌、斜方肌中下部 · 龙门架低位滑轮',img:null,video:null,
+  cableRow:{cn:'龙门架坐姿划船（无凳坐地版）',en:'Seated Cable Row (wger 1117)',sets:'3 × 12',load:'35–40 kg 起 → 目标 45–50 kg',day:'C',muscle:'背阔肌、斜方肌中下部 · 龙门架低位滑轮',img:null,video:null,
     steps:['滑轮调到最低，装直杆或 V 把；坐在地上、腿微屈，脚蹬住龙门架底座或柱子，腰背挺直。','双手握住把手，肩膀先往下沉别耸，手臂自然伸直。','用肘往后拉，把把手拉到肚脐附近，同时把两片肩胛往中间夹紧。','顶点停 1 秒，慢慢放回，身体别前后晃。'],
     err:'耸肩、身体后仰借力、只用手臂拽、放回太快。没有座位就坐地上，别弯腰去够把手。若龙门架没有低位滑轮，改哑铃俯身双手划船（wger 2669），腰不适就跳过。'},
-  standingCurl:{cn:'站姿哑铃弯举',en:'Biceps Curls With Dumbbell (wger 92)',sets:'3 × 12',day:'C',muscle:'肱二头肌 · 哑铃',img:null,video:null,
+  standingCurl:{cn:'站姿哑铃弯举',en:'Biceps Curls With Dumbbell (wger 92)',sets:'3 × 12',load:'5 kg/只（7.5 kg 太重先别加：做 3×15 + 放慢下放 3 秒）',day:'C',muscle:'肱二头肌 · 哑铃',img:null,video:null,
     steps:['站直、膝微屈，双手握哑铃垂在体侧，掌心朝内。','大臂夹紧不动，弯肘把哑铃举到肩前，同时把手腕转到掌心朝上。','顶峰停一下，慢慢放回，身体别晃。'],
     err:'大臂前甩、靠腰甩、下放太快。原坐姿弯举需要凳子，你这里没有，改成站姿版。'},
-  dbRowTwo:{cn:'哑铃俯身双手划船（备选）',en:'Bent Over Dumbbell Rows (Two Arms) (wger 2669)',sets:'3 × 12',day:'C',muscle:'背阔肌、斜方肌 · 哑铃',img:null,video:null,
+  dbRowTwo:{cn:'哑铃俯身双手划船（备选）',en:'Bent Over Dumbbell Rows (Two Arms) (wger 2669)',sets:'3 × 12',load:'每只 8–12 kg',day:'C',muscle:'背阔肌、斜方肌 · 哑铃',img:null,video:null,
     steps:['双手各握哑铃，屈髋把臀部往后推，躯干前倾约 45–60°，背挺直、膝微屈。','手臂自然垂在肩下，用肘沿身体两侧往后拉到骨盆附近。','夹紧肩胛停 1 秒，慢慢放回。'],
     err:'弓背、用腰起身借力、脖子抬太高。腰不舒服就别做这个，改回龙门架划船。'},
-  dbSideBend:{cn:'哑铃侧屈',en:'Dumbbell Side Bend (wger 1650)',sets:'3 × 12 / 侧',day:'core',muscle:'腹斜肌 · 哑铃',img:null,video:null,
+  dbSideBend:{cn:'哑铃侧屈',en:'Dumbbell Side Bend (wger 1650)',sets:'3 × 12 / 侧',load:'单只 5–8 kg',day:'core',muscle:'腹斜肌 · 哑铃',img:null,video:null,
     steps:['站直，一手握哑铃垂在体侧，另一手扶腰或自然下垂。','身体向握哑铃那侧慢慢侧弯，感觉对侧腰腹被拉长。','停一下，用腹斜肌把身体拉回直立，换边。'],
     err:'用惯性甩、弯得太快、身体前倾。幅度不用大，慢一点才有感觉。'},
-  cableWoodchopper:{cn:'龙门架伐木式',en:'Cable Woodchoppers (wger 145)',sets:'3 × 12 / 侧',day:'core',muscle:'腹斜肌、核心旋转 · 龙门架',img:null,video:null,
+  cableWoodchopper:{cn:'龙门架伐木式',en:'Cable Woodchoppers (wger 145)',sets:'3 × 12 / 侧',load:'15–22 kg',day:'core',muscle:'腹斜肌、核心旋转 · 龙门架',img:null,video:null,
     steps:['滑轮调到略低于胸高，侧身站、双脚站稳，髋部保持朝前不动。','双手握住把手伸直，从身体一侧斜向下拉过身体到另一侧，像挥斧劈柴。','末端停 1 秒，慢慢放回，换边。'],
     err:'用腰旋转代替髋稳定、手臂弯着拉、速度太快。髋别跟着转，是腹斜肌在抗旋转。'}
 };
@@ -534,9 +560,9 @@ const CUES={
 const SIMPLE_LIST=['neutralPulldown','cableRow','gobletSquat','floorPress','cableWoodchopper','treadmill'];
 const DAYS_SIMPLE={
   1:{n:'极简日',t:'5 步器械循环',eq:'高位下拉机 · 龙门架 · 哑铃 · 跑步机',list:SIMPLE_LIST},
-  2:{n:'极简日',t:'3 动作 + 快走',eq:'哑铃 · 龙门架 · 跑步机',list:SIMPLE_LIST},
-  4:{n:'极简日',t:'3 动作 + 快走',eq:'哑铃 · 龙门架 · 跑步机',list:SIMPLE_LIST},
-  5:{n:'极简日',t:'3 动作 + 快走',eq:'哑铃 · 龙门架 · 跑步机',list:SIMPLE_LIST}
+  2:{n:'极简日',t:'5 步器械循环',eq:'高位下拉机 · 龙门架 · 哑铃 · 跑步机',list:SIMPLE_LIST},
+  4:{n:'极简日',t:'5 步器械循环',eq:'高位下拉机 · 龙门架 · 哑铃 · 跑步机',list:SIMPLE_LIST},
+  5:{n:'极简日',t:'5 步器械循环',eq:'高位下拉机 · 龙门架 · 哑铃 · 跑步机',list:SIMPLE_LIST}
 };
 let DAYS=DAYS_FULL;
 
@@ -566,7 +592,7 @@ const WARMUP=[
 ];
 /* 组间休息秒数：按动作给，0 = 连续做完不休息 */
 const REST={
-  floorPress:90,facepull:60,triPushdown:60,deadbug:45,treadmill:0,
+  floorPress:90,facepull:60,triPushdown:60,treadmill:0,
   gobletSquat:120,reverseLunge:90,gluteBridge:60,calfRaise:45,inclineWalk:0,
   neutralPulldown:90,dbRowTwo:90,
   halfPulldown:75,gluteBridge:60,lateralRaise:60,steadyWalk:0,
@@ -678,20 +704,21 @@ function nextTrainingDay(){
   return null;
 }
 function restChip(id){return `<span class="restchip">组间 ${restLabel(id)}</span>`;}
+function loadChip(id){return EX[id]&&EX[id].load?`<span class="loadchip">${EX[id].load}</span>`:'';}
 function restBtn(id,stop){const r=restOf(id);
   return `<button class="restbtn ${r===0?'zero':''}" onclick="${stop?'event.stopPropagation();':''}restClick('${id}')">⏱ ${r?r+'s':'连续'}</button>`;}
 /* 训练日：组间休息直接贴在动作行右边，可勾选 */
 function workoutRow(id,done){
   const e=EX[id];
   return `<div class="titem ${done?'done':''}" onclick="toggleEx('${id}')"><span class="box">${done?'✓':''}</span>
-    <span class="tn">${e.cn}<small>${e.en} · ${e.sets}</small></span>
+    <span class="tn">${e.cn}<small>${e.en} · ${e.sets} · ${e.load||""}</small></span>
     ${restChip(id)}${restBtn(id,true)}
     <span class="link" onclick="event.stopPropagation();openEx('${id}')">图解</span></div>`;
 }
 /* 休息日预览：只读动作行，同样把组间休息贴在边上 */
 function previewRow(id){
   const e=EX[id];
-  return `<div class="titem" style="cursor:default"><span class="tn">${e.cn}<small>${e.en} · ${e.sets}</small></span>
+  return `<div class="titem" style="cursor:default"><span class="tn">${e.cn}<small>${e.en} · ${e.sets} · ${e.load||""}</small></span>
     ${restChip(id)}${restBtn(id,false)}
     <span class="link" onclick="openEx('${id}')">图解</span></div>`;
 }
@@ -744,8 +771,8 @@ function renderPlan(){
   }).join('');
   document.getElementById('planDays').innerHTML=Object.keys(DAYS).map(k=>{const day=DAYS[k];
     return `<div class="daycard"><div class="dh"><b>${day.n} · ${day.t}</b><span>约 55–60 分钟 <span class="tag">${day.eq}</span></span></div>
-      <table><thead><tr><th style="width:34%">动作</th><th style="width:17%">组×次</th><th style="width:14%">组间休息</th><th>要领（点动作看图解）</th></tr></thead><tbody>
-      ${day.list.map(id=>{const e=EX[id];return `<tr><td><span class="link" onclick="openEx('${id}')">${e.cn}</span><span class="exsmall">${e.en}</span></td><td>${e.sets}</td><td>${restChip(id)} ${restBtn(id,false)}</td><td>${e.steps[0]}</td></tr>`;}).join('')}
+      <table><thead><tr><th style="width:24%">动作</th><th style="width:12%">组×次</th><th style="width:24%">你该用的重量</th><th style="width:14%">组间休息</th><th>要领（点动作看图解）</th></tr></thead><tbody>
+      ${day.list.map(id=>{const e=EX[id];return `<tr><td><span class="link" onclick="openEx('${id}')">${e.cn}</span><span class="exsmall">${e.en}</span></td><td>${e.sets}</td><td class="loadcell">${e.load||"坡度/速度见要领"}</td><td>${restChip(id)} ${restBtn(id,false)}</td><td>${e.steps[0]}</td></tr>`;}).join('')}
       </tbody></table></div>`;
   }).join('');
   renderRestDetail();
@@ -753,8 +780,8 @@ function renderPlan(){
 function renderRestDetail(){
   const dow=new Date().getDay(),day=DAYS[dow],el=document.getElementById('restDetail');
   if(!day){el.innerHTML='<div class="tip">今天是休息日，不用计时。想动一动就快走 30–45 分钟，不用管组间休息。</div>';return;}
-  el.innerHTML=`<h3>今天 · ${day.n} ${day.t} 的休息秒数</h3><table><thead><tr><th>动作</th><th style="width:22%">组×次</th><th style="width:22%">组间休息</th></tr></thead><tbody>`+
-    day.list.map(id=>`<tr><td>${EX[id].cn}</td><td>${EX[id].sets}</td><td><b>${restLabel(id)}</b></td></tr>`).join('')+
+  el.innerHTML=`<h3>今天 · ${day.n} ${day.t} 的重量与休息秒数</h3><table><thead><tr><th>动作</th><th style="width:14%">组×次</th><th style="width:36%">你该用的重量</th><th style="width:16%">组间休息</th></tr></thead><tbody>`+
+    day.list.map(id=>`<tr><td>${EX[id].cn}</td><td>${EX[id].sets}</td><td class="loadcell">${EX[id].load||"坡度/速度见要领"}</td><td><b>${restLabel(id)}</b></td></tr>`).join('')+
     '</tbody></table><p class="note">「今日」页、下方四天动作表、动作库里，每个动作右边都贴着它的组间休息秒数和 ⏱，点哪个就按那个动作的秒数计时。</p>';
 }
 function renderCooldown(){
@@ -772,7 +799,7 @@ function renderCooldown(){
 /* ========== 动作库页 ========== */
 function renderLibrary(){
   let html='';
-  const src=SIMPLE?{s:{n:'极简模式',t:'每次都是这 4 个动作',list:SIMPLE_LIST}}:DAYS;
+  const src=SIMPLE?{s:{n:'极简模式',t:'每次都是这 6 个动作',list:SIMPLE_LIST}}:DAYS;
   Object.keys(src).forEach(k=>{const day=src[k];
     html+=`<h3>${day.n} · ${day.t}</h3>`;
     day.list.forEach((id,idx)=>{const e=EX[id];
@@ -784,7 +811,7 @@ function renderLibrary(){
         <b><span class="num">${idx+1}</span>${e.cn}<span class="exsmall">${e.en} · ${e.sets}</span></b><span class="arrow">▶</span></div>
         <div class="exbody"><div class="exbody-grid"><div class="visual">${vis}${vhtml}</div>
         <div class="steps"><ol>${e.steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
-        <div class="err"><b>常见错误：</b>${e.err}</div><div class="musc" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">目标肌：${e.muscle} ${restChip(id)} ${restBtn(id,false)}</div>${CUES[id]?`<div class="cue">✅ ${CUES[id]}</div>`:''}</div></div></div></div>`;
+        <div class="err"><b>常见错误：</b>${e.err}</div><div class="musc" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">目标肌：${e.muscle} ${loadChip(id)} ${restChip(id)} ${restBtn(id,false)}</div>${CUES[id]?`<div class="cue">✅ ${CUES[id]}</div>`:''}</div></div></div></div>`;
     });
   });
   document.getElementById('libraryList').innerHTML=html+
